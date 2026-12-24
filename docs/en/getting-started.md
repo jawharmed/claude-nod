@@ -4,7 +4,7 @@
 
 1. Open Claude Nod. A small head appears in the menu bar.
 2. Choose the folder where Claude will work, then click **Start**.
-3. If Claude Code doesn't trust this folder yet, the panel says so. Click **Approve in Terminal…**, read the question and answer it. When you see "Connected", press Control-C, close the terminal, and start the folder in the panel. You do this once per folder.
+3. If Claude Code doesn't trust this folder yet, the panel says so. Click **Approve in Terminal…**, read the question and answer it. When you see "Connected", press Control-C: Claude Nod then starts the folder. You do this once per folder.
 
 Claude Nod never answers this question for you.
 

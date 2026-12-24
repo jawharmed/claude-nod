@@ -20,6 +20,8 @@ final class AppModel {
     @ObservationIgnored private let notifier = Notifier()
     @ObservationIgnored private var system: SystemMonitor?
     @ObservationIgnored private var heartbeat: Timer?
+    /// Only the last terminal opened counts.
+    @ObservationIgnored var terminalWait: Task<Void, Never>?
     @ObservationIgnored private var controlServer: ControlServer?
 
     /// Often enough for the memory chart, rare enough to cost nothing.

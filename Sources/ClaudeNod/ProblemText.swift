@@ -93,8 +93,8 @@ extension AppModel {
         case .showHelp: open(Links.remoteControlHelp)
         case .removeFolder: Task { await manager.removeFolder(folder.id) }
         case .tryAgain: Task { await manager.start(folder.id) }
-        case .signIn: openTerminal { try $0.signIn() }
-        case .approveInTerminal: openTerminal { try $0.approve(folder) }
+        case .signIn: openTerminal(for: folder) { try $0.signIn() }
+        case .approveInTerminal: openTerminal(for: folder) { try $0.approve(folder) }
         }
     }
 
@@ -103,7 +103,8 @@ extension AppModel {
         NSWorkspace.shared.open(url)
     }
 
-    private func openTerminal(_ body: @escaping (TerminalApproval) throws -> Void) {
+    /// Tries the folder again once the user is done, so there is nothing left to click.
+    private func openTerminal(for folder: FolderConfig, _ body: @escaping (TerminalApproval) throws -> Void) {
         closePanel()
         Task {
             guard let path = await ClaudeProvider().path(customPath: manager.config.claudePath) else {
@@ -111,7 +112,14 @@ extension AppModel {
                 return
             }
             do {
-                try body(TerminalApproval(claudePath: path, paths: paths))
+                let terminal = TerminalApproval(claudePath: path, paths: paths)
+                try body(terminal)
+                terminalWait?.cancel()
+                terminalWait = Task {
+                    await terminal.waitUntilFinished()
+                    guard !Task.isCancelled else { return }
+                    await manager.start(folder.id)
+                }
             } catch {
                 Confirmation.showError(
                     String(localized: "The terminal couldn't be opened."), detail: error.localizedDescription)
