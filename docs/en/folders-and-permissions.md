@@ -2,11 +2,17 @@
 
 ## One server per folder
 
-Claude Code runs one Remote Control server per folder. Each server opens at least one session, so each active folder costs memory: see the measurements in the [README](../../README.md#memory-and-processor). Claude Nod warns you when you go past 4 folders.
+Claude Code runs one Remote Control server per folder. A server alone is light, but each session you use costs memory: see the measurements in the [README](../../README.md#memory-and-processor). Claude Nod warns you when you go past 4 folders.
 
 If all your projects are in one folder, start that folder: Claude can work in its subfolders. Start a project on its own when you want its own sessions, permissions or git worktrees.
 
 Two servers can't share a folder. If a `claude remote-control` already runs there in a terminal, Claude Nod tells you instead of starting a second one.
+
+## Sessions on demand
+
+Claude Code opens a session as soon as a server starts, before you need it. Claude Nod ends this session if it is idle, and the first message you send from your phone starts it again. The first answer takes a few more seconds.
+
+To keep a session ready at all times, turn off **Start sessions on demand** in **Settings** > **General**. A session you have used stays open until you end it with ✕ or stop the folder.
 
 ## Settings for each folder
 

@@ -91,6 +91,7 @@ private final class FakeObserver: ProcessObserving {
 
 private struct FakeClaude: ClaudeProviding {
     var problem: ServerProblem?
+    var isIdle = true
 
     func installation(customPath: String?) async throws(ServerProblem) -> ClaudeInstallation {
         if let problem { throw problem }
@@ -98,8 +99,14 @@ private struct FakeClaude: ClaudeProviding {
     }
 
     func sessionDetails(using installation: ClaudeInstallation) async -> [Int32: SessionDetails] {
-        [4243: SessionDetails(name: "Fix login", isIdle: true)]
+        [4243: SessionDetails(name: "Fix login", isIdle: isIdle)]
     }
+}
+
+/// Records the processes to end, instead of ending a real one that has the same number.
+private actor FakeTerminator {
+    private(set) var ended: [Int32] = []
+    func end(_ pid: Int32) { ended.append(pid) }
 }
 
 /// Time only moves when a test says so. Short waits return at once; long ones wait for `advance`.
@@ -117,6 +124,7 @@ struct ServerManagerTests {
     private let inspector = FakeInspector()
     private let observer = FakeObserver()
     private let clock = TestClock()
+    private let terminator = FakeTerminator()
     private let paths: AppPaths
     private let folder: FolderConfig
 
@@ -139,7 +147,8 @@ struct ServerManagerTests {
             config: config,
             dependencies: .init(
                 paths: paths, launch: launch, inspector: inspector, observer: observer, claude: claude,
-                now: { [clock] in clock.now }, sleep: { _ in await Task.yield() }))
+                now: { [clock] in clock.now }, sleep: { _ in await Task.yield() },
+                terminate: { [terminator] pid in Task { await terminator.end(pid) } }))
     }
 
     private func phase(_ manager: ServerManager) -> ServerPhase { manager.state(of: folder.id).phase }
@@ -294,6 +303,45 @@ struct ServerManagerTests {
         #expect(manager.engagedFolders.isEmpty)
         await manager.startAll()
         #expect(manager.engagedFolders.map(\.id) == [second.id])
+    }
+
+    // MARK: - Sessions on demand
+
+    private func waitUntilASessionEnds(_ timeout: TimeInterval = 5) async -> Bool {
+        let deadline = Date.now.addingTimeInterval(timeout)
+        while await terminator.ended.isEmpty {
+            if Date.now > deadline { return false }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        return true
+    }
+
+    @Test func freesTheUnusedSessionOfANewServer() async {
+        let manager = makeManager()
+        await manager.start(folder.id)
+        #expect(await waitUntilASessionEnds())
+        #expect(await terminator.ended == [4243])
+        #expect(phase(manager) == .running)
+    }
+
+    @Test(arguments: [
+        (isIdle: false, onDemand: true, mode: SpawnMode.sameDirectory),
+        (isIdle: true, onDemand: false, mode: .sameDirectory),
+        (isIdle: true, onDemand: true, mode: .singleSession),
+    ])
+    func keepsASessionThatWorksOrMustStay(isIdle: Bool, onDemand: Bool, mode: SpawnMode) async {
+        let manager = makeManager(claude: FakeClaude(isIdle: isIdle)) {
+            $0.startsSessionsOnDemand = onDemand
+            $0.folders[0].spawnMode = mode
+        }
+        await manager.start(folder.id)
+        #expect(await !waitUntilASessionEnds(0.3))
+    }
+
+    @Test func leavesSessionsAloneWhenTheAppComesBack() async {
+        await launch.adopt(paths.label(for: folder.id))
+        await makeManager().resume()
+        #expect(await !waitUntilASessionEnds(0.3))
     }
 
     // MARK: - The nod command

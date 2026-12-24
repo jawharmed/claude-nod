@@ -22,9 +22,10 @@ public protocol ClaudeProviding: Sendable {
 
 public struct SessionDetails: Equatable, Sendable {
     public let name: String?
-    public let isIdle: Bool
+    /// `nil` until Claude Code reports it, a few seconds after the session starts.
+    public let isIdle: Bool?
 
-    public init(name: String?, isIdle: Bool) {
+    public init(name: String?, isIdle: Bool?) {
         self.name = name
         self.isIdle = isIdle
     }
@@ -39,7 +40,7 @@ public struct SessionDetails: Equatable, Sendable {
     static func parse(_ data: Data) -> [Int32: SessionDetails] {
         guard let entries = try? JSONDecoder().decode([Entry].self, from: data) else { return [:] }
         let pairs = entries.compactMap { entry in
-            entry.pid.map { ($0, SessionDetails(name: entry.name, isIdle: entry.status == "idle")) }
+            entry.pid.map { ($0, SessionDetails(name: entry.name, isIdle: entry.status.map { $0 == "idle" })) }
         }
         return Dictionary(pairs, uniquingKeysWith: { first, _ in first })
     }

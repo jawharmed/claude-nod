@@ -79,11 +79,12 @@ import Testing
     @Test func readsSessionNamesAndActivity() {
         let json = """
             [{"pid": 10, "name": "Fix login", "status": "busy", "cwd": "/a"}, {"pid": 11, "status": "idle"},
-             {"name": "no process"}]
+             {"pid": 12, "name": "just started"}, {"name": "no process"}]
             """
         #expect(
             SessionDetails.parse(Data(json.utf8)) == [
                 10: SessionDetails(name: "Fix login", isIdle: false), 11: SessionDetails(name: nil, isIdle: true),
+                12: SessionDetails(name: "just started", isIdle: nil),
             ])
     }
 }

@@ -47,6 +47,8 @@ public struct AppConfig: Codable, Equatable, Sendable {
     /// Overrides the automatic search for `claude`.
     public var claudePath: String?
     public var skipsIdleStopConfirmation = false
+    /// Ends the session a server opens at startup, until a message needs it.
+    public var startsSessionsOnDemand = true
     public var command = CommandConfig()
     public var service = MonitoredServiceConfig()
 
@@ -62,6 +64,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
         claudePath = try values.decodeIfPresent(String.self, forKey: .claudePath)
         skipsIdleStopConfirmation =
             try values.decodeIfPresent(Bool.self, forKey: .skipsIdleStopConfirmation) ?? false
+        startsSessionsOnDemand = try values.decodeIfPresent(Bool.self, forKey: .startsSessionsOnDemand) ?? true
         command = (try? values.decode(CommandConfig.self, forKey: .command)) ?? CommandConfig()
         service = (try? values.decode(MonitoredServiceConfig.self, forKey: .service)) ?? MonitoredServiceConfig()
     }
