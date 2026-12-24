@@ -12,6 +12,8 @@ public enum ServerProblem: Error, Equatable, Sendable {
     case homeFolderNotSupported
     case confirmationNeeded
     case alreadyRunning(pid: Int32?)
+    /// The Claude desktop app offers the same folder to the phone.
+    case servedByClaudeApp
     case blockedByOrganization
     case unsupportedConfiguration(String)
     case repeatedFailures(lastMessage: String?)
@@ -35,6 +37,7 @@ public enum ServerProblem: Error, Equatable, Sendable {
         if has("home-directory trust is never saved") { return .homeFolderNotSupported }
         if has("Workspace not trusted") { return .folderNotTrusted }
         if has("Remote Control did not start"), has("got no answer") { return .confirmationNeeded }
+        if has("already served by the Claude app") { return .servedByClaudeApp }
         if has("already served by") || has("already being served") || has("already running in this directory") {
             return .alreadyRunning(pid: nil)
         }

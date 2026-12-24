@@ -393,7 +393,11 @@ public final class ServerManager {
             case .problem(let problem):
                 runtimes[id]?.lastProblem = problem
                 // Claude Code waits a minute before giving up on a duplicate. No need to.
-                if case .alreadyRunning = problem, state(of: id).phase == .starting { abandon(id, for: problem) }
+                switch problem {
+                case .alreadyRunning, .servedByClaudeApp:
+                    if state(of: id).phase == .starting { abandon(id, for: problem) }
+                default: break
+                }
             }
         }
         scheduleRefresh(id)

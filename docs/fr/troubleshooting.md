@@ -12,9 +12,16 @@ Quand quelque chose ne va pas, le panneau dit quoi et propose une action. Cette 
 | Claude Code utilise `ANTHROPIC_API_KEY` | Remote Control demande un compte claude.ai. Retirez la clé des réglages de Claude Code, puis connectez-vous |
 | Claude Code n'a pas encore votre accord pour ce dossier | Cliquez sur **Approuver dans le terminal…** et répondez à la question |
 | Remote Control tourne déjà dans ce dossier | Arrêtez le `claude remote-control` ouvert dans un terminal, puis cliquez sur **Réessayer** |
+| L'app Claude pour Mac propose déjà ce dossier | Voir [L'app Claude pour Mac prend le dossier](#lapp-claude-pour-mac-prend-le-dossier) |
 | Votre organisation n'autorise pas Remote Control | Avec les offres Team et Enterprise, un responsable l'active |
 | Le serveur s'est arrêté plusieurs fois de suite | Cliquez sur **Afficher le log** et lisez les dernières lignes |
 | En attente du réseau | Rien : le serveur redémarre quand Claude redevient joignable |
+
+## L'app Claude pour Mac prend le dossier
+
+L'app Claude pour Mac peut elle aussi proposer vos dossiers à votre téléphone, et une seule app à la fois peut servir un dossier. Si elle est ouverte, elle prend le dossier dès que Claude Nod cesse de le servir pendant environ une minute.
+
+Pour laisser vos dossiers à Claude Nod, ouvrez les réglages de l'app Claude pour Mac, puis **Code** (ou **Claude Code**). Réglez **Use Remote Control from your phone and other devices** sur **Only continue existing sessions**, puis cliquez sur **Réessayer** dans Claude Nod. Ce réglage s'applique à tous les dossiers de l'app Claude. Son nom peut être traduit.
 
 ## Le Mac ne répond pas au téléphone
 

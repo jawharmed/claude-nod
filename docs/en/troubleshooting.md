@@ -12,9 +12,16 @@ When something is wrong, the panel says what and offers one action. This page gi
 | Claude Code uses `ANTHROPIC_API_KEY` | Remote Control needs a claude.ai account. Remove the key from Claude Code's settings, then sign in |
 | Claude Code doesn't trust this folder yet | Click **Approve in Terminal…** and answer the question |
 | Remote Control already runs in this folder | Stop the `claude remote-control` that runs in a terminal, then click **Try Again** |
+| The Claude desktop app already offers this folder | See [The Claude desktop app takes the folder](#the-claude-desktop-app-takes-the-folder) |
 | Your organization doesn't allow Remote Control | On Team and Enterprise plans, an owner turns it on |
 | The server stopped several times in a row | Click **Show Log** and read the last lines |
 | Waiting for network | Nothing: the server starts again when Claude can be reached |
+
+## The Claude desktop app takes the folder
+
+The Claude desktop app can also offer your folders to your phone, and only one app can serve a folder at a time. If it is open, it takes the folder as soon as Claude Nod stops serving it for a minute or so.
+
+To leave your folders to Claude Nod, open the settings of the Claude desktop app, then **Code** (or **Claude Code**). Set **Use Remote Control from your phone and other devices** to **Only continue existing sessions**, then click **Try Again** in Claude Nod. This setting applies to all the folders of the desktop app.
 
 ## The Mac doesn't answer the phone
 

@@ -1978,6 +1978,16 @@
         }
       }
     },
+    "The Claude desktop app already offers this folder to your phone. In its settings, under Code, set Remote Control to “Only continue existing sessions”." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app Claude pour Mac propose déjà ce dossier à votre téléphone. Dans ses réglages, section Code, réglez Remote Control sur « Only continue existing sessions »."
+          }
+        }
+      }
+    },
     "The current task stops. Its session comes back, and you can ask Claude to go on." : {
       "localizations" : {
         "fr" : {
