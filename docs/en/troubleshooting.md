@@ -26,6 +26,12 @@ When something is wrong, the panel says what and offers one action. This page gi
 
 Sessions come back when the same folder starts again within about 4 hours. After that, start a new one: the old conversation stays readable in the Claude app.
 
+## A session uses a lot of memory
+
+The figure in the panel includes everything the session started. Often most of it comes from local MCP servers, such as a browser or a database connector: each session starts its own copy, even if you don't use them.
+
+To turn some off for one folder only, run `claude` in that folder, type `/mcp`, choose a server, then **Disable**. Restart the folder in Claude Nod to apply the change. The servers stay available in your other projects.
+
 ## No notification on the phone
 
 Claude Code sends them, not Claude Nod. Run `/config` in Claude Code and check **Push when actions required**, then check the notification settings of your phone.
