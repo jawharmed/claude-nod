@@ -4,7 +4,7 @@
 
 1. Ouvrez Claude Nod. Une petite tête apparaît dans la barre des menus.
 2. Choisissez le dossier où Claude travaillera, puis cliquez sur **Démarrer**.
-3. Si Claude Code n'a pas encore votre accord pour ce dossier, le panneau le dit. Cliquez sur **Approuver dans le terminal…**, lisez la question et répondez-y. Quand « Connected » s'affiche, faites Contrôle-C, fermez le terminal et démarrez le dossier dans le panneau. C'est à faire une fois par dossier.
+3. Si Claude Code n'a pas encore votre accord pour ce dossier, le panneau le dit. Cliquez sur **Approuver dans le terminal…**, lisez la question et répondez-y. Quand « Connected » s'affiche, faites Contrôle-C : Claude Nod démarre alors le dossier. C'est à faire une fois par dossier.
 
 Claude Nod ne répond jamais à cette question à votre place.
 

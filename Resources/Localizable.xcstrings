@@ -397,12 +397,12 @@
         }
       }
     },
-    "Claude Code has a question about this folder. Read it, then answer here.\nWhen you see \"Connected\", press Control-C and start the folder in Claude Nod." : {
+    "Claude Code has a question about this folder. Read it, then answer here.\nWhen you see \"Connected\", press Control-C. Claude Nod then starts the folder." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code a une question sur ce dossier. Lisez-la, puis répondez ici.\nQuand « Connected » s’affiche, faites Contrôle-C et démarrez le dossier dans Claude Nod."
+            "value" : "Claude Code a une question sur ce dossier. Lisez-la, puis répondez ici.\nQuand « Connected » s’affiche, faites Contrôle-C. Claude Nod démarre alors le dossier."
           }
         }
       }
