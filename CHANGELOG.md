@@ -4,6 +4,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
+First release.
+
 ### Added
 
 - Menu bar app that runs `claude remote-control` in the background, one server per folder, without a terminal.
@@ -16,4 +20,5 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Optional monitored service, compared with its latest GitHub release.
 - English and French interface and documentation.
 
-[Unreleased]: https://github.com/jawharmed/claude-nod/commits/main
+[Unreleased]: https://github.com/jawharmed/claude-nod/compare/v1.0.0...main
+[1.0.0]: https://github.com/jawharmed/claude-nod/releases/tag/v1.0.0
