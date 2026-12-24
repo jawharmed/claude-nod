@@ -113,6 +113,7 @@ extension ServerManager {
         case .folderMissing: "the folder no longer exists"
         case .homeFolderNotSupported: "Claude Code can't serve the home folder"
         case .alreadyRunning: "another Remote Control server already runs in this folder"
+        case .servedByClaudeApp: "the Claude desktop app already serves this folder"
         case .blockedByOrganization: "the organization's policy blocks Remote Control"
         case .unsupportedConfiguration(let detail), .other(let detail): detail
         case .noConnection: "Claude can't be reached"

@@ -30,6 +30,12 @@ struct GeneralSettings: View {
         }
         .task { detectedPath = await ClaudeProvider().path(customPath: nil) }
         Section("Sessions") {
+            Toggle(isOn: model.setting(\.startsSessionsOnDemand)) {
+                Text("Start sessions on demand")
+                Text(
+                    "When a folder starts, its session closes until you send a message. This saves a lot of memory, but the first answer takes a few more seconds."
+                )
+            }
             Toggle(isOn: asksBeforeStopping) {
                 Text("Ask before stopping idle sessions")
                 Text("Claude Nod always asks while Claude is working.")

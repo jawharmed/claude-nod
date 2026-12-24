@@ -18,6 +18,7 @@ public final class ServerManager {
         public var history: HistoryStore
         public var now: @MainActor () -> Date
         public var sleep: @Sendable (TimeInterval) async throws -> Void
+        public var terminate: @Sendable (Int32) -> Void
 
         public init(
             paths: AppPaths,
@@ -27,7 +28,10 @@ public final class ServerManager {
             claude: any ClaudeProviding = ClaudeProvider(),
             history: HistoryStore? = nil,
             now: @escaping @MainActor () -> Date = { .now },
-            sleep: @escaping @Sendable (TimeInterval) async throws -> Void = { try await Task.sleep(for: .seconds($0)) }
+            sleep: @escaping @Sendable (TimeInterval) async throws -> Void = {
+                try await Task.sleep(for: .seconds($0))
+            },
+            terminate: @escaping @Sendable (Int32) -> Void = { kill($0, SIGTERM) }
         ) {
             self.paths = paths
             self.launch = launch
@@ -37,6 +41,7 @@ public final class ServerManager {
             self.history = history ?? HistoryStore(file: paths.history)
             self.now = now
             self.sleep = sleep
+            self.terminate = terminate
         }
     }
 
@@ -51,11 +56,15 @@ public final class ServerManager {
         var process: (any ObservationToken)?
         var log: LogTail?
         var retry: Task<Void, Never>?
+        var release: Task<Void, Never>?
         var refresh: Task<Void, Never>?
     }
 
     private static let stopTimeout = 25.0
     private static let pollInterval = 0.25
+    /// Leaves a message that waited for the server the time to reach its session.
+    private static let releaseDelay: TimeInterval = 5
+    private static let releaseAttempts = 6
     /// An idle session uses well under a second of processor time in five minutes.
     private static let idleProcessorTime: TimeInterval = 2
 
@@ -159,6 +168,7 @@ public final class ServerManager {
             let status = await dependencies.launch.status(dependencies.paths.label(for: id))
             guard isCurrent(generation, id) else { return }
             follow(id, pid: status?.pid, logOffset: offset)
+            if config.startsSessionsOnDemand, folder.spawnMode != .singleSession { releaseFirstSession(id) }
         } catch {
             if isCurrent(generation, id) { fail(id, with: error) }
         }
@@ -383,7 +393,11 @@ public final class ServerManager {
             case .problem(let problem):
                 runtimes[id]?.lastProblem = problem
                 // Claude Code waits a minute before giving up on a duplicate. No need to.
-                if case .alreadyRunning = problem, state(of: id).phase == .starting { abandon(id, for: problem) }
+                switch problem {
+                case .alreadyRunning, .servedByClaudeApp:
+                    if state(of: id).phase == .starting { abandon(id, for: problem) }
+                default: break
+                }
             }
         }
         scheduleRefresh(id)
@@ -515,8 +529,27 @@ public final class ServerManager {
                 $0.pid == session.pid && $0.sessionID == session.id
             })
         else { return }
-        kill(session.pid, SIGTERM)
+        dependencies.terminate(session.pid)
         scheduleRefresh(id)
+    }
+
+    /// A server opens one session as it starts, with its own copy of every local MCP server: often
+    /// hundreds of megabytes. Ending it while nobody uses it frees them, and a message starts it again.
+    /// `--no-create-session-in-dir` would be simpler, but then no session survives a restart.
+    private func releaseFirstSession(_ id: UUID) {
+        let sleep = dependencies.sleep
+        runtimes[id]?.release = Task { [weak self] in
+            for _ in 0..<Self.releaseAttempts {
+                guard (try? await sleep(Self.releaseDelay)) != nil, !Task.isCancelled, let self else { return }
+                await self.refreshAll()
+                guard !Task.isCancelled else { return }
+                let sessions = self.state(of: id).sessions
+                // Not listed yet, or its activity is still unknown: look again.
+                guard let first = sessions.first, let isIdle = first.isIdle else { continue }
+                if isIdle, sessions.count == 1 { self.endSession(first, in: id) }
+                return
+            }
+        }
     }
 
     // MARK: - Slow periodic work
@@ -552,10 +585,11 @@ public final class ServerManager {
         var runtime = runtimes[id] ?? Runtime()
         runtime.generation += 1
         runtime.retry?.cancel()
+        runtime.release?.cancel()
         runtime.refresh?.cancel()
         runtime.process?.cancel()
         runtime.log?.cancel()
-        (runtime.retry, runtime.refresh, runtime.process, runtime.log) = (nil, nil, nil, nil)
+        (runtime.retry, runtime.release, runtime.refresh, runtime.process, runtime.log) = (nil, nil, nil, nil, nil)
         runtimes[id] = runtime
         return runtime.generation
     }

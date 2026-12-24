@@ -42,6 +42,10 @@ import Testing
             "Error: This folder is already served by a terminal `claude remote-control` on this device.",
             .alreadyRunning(pid: nil)
         ),
+        (
+            "Error: This folder is already served by the Claude app on this device. Turn Remote Control off for it",
+            .servedByClaudeApp
+        ),
         ("Error: Remote Control is disabled by your organization's policy.", .blockedByOrganization),
     ])
     func recognizesProblemsThatNeedSomeone(line: String, expected: ServerProblem) {

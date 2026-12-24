@@ -42,6 +42,7 @@ Activez ensuite [Require trusted devices](https://code.claude.com/docs/fr/remote
 - **Un serveur par dossier**, chacun avec son mode de permission, sa limite de sessions et ses noms. Un avertissement apparaît au-delà de 4 dossiers.
 - **Des problèmes clairs.** Claude Code absent ou trop ancien, déconnecté, dossier non approuvé : une phrase et un bouton.
 - **Ouvrir un autre projet depuis le téléphone** avec la [commande `nod`](docs/fr/nod-command.md), facultative et limitée aux dossiers que vous autorisez.
+- **Des sessions à la demande.** Un dossier en attente utilise environ 25 Mo. Sa session démarre quand vous lui écrivez.
 - **Les sessions en un coup d'œil** : projet, durée, mémoire, et un bouton pour terminer chacune.
 - **[Tableau de bord](docs/fr/dashboard.md)** avec l'activité, les sessions et la mémoire. L'historique reste sur votre Mac.
 - Options de **[veille et batterie](docs/fr/sleep-and-battery.md)** pour garder le Mac éveillé, ou arrêter les serveurs sur batterie.
@@ -57,9 +58,11 @@ Mesures au repos pendant une minute, sur un Mac Intel avec macOS 15.8 et Claude 
 | Claude Nod, panneau fermé | 24 Mo | 0,00 % |
 | Claude Nod, après avoir ouvert et fermé toutes les fenêtres | 31 Mo | 0,00 % |
 | Un serveur `claude remote-control` | 25 Mo | 0,08 % |
-| Une session inactive | 62 Mo | 0,18 % |
+| Une session inactive, sans ses serveurs MCP | 62 Mo | 0,18 % |
 
-Chaque dossier actif utilise un serveur et au moins une session : environ 87 Mo au repos, et davantage quand Claude travaille. La mémoire est celle qu'affiche le Moniteur d'activité. Vous pouvez refaire la mesure avec `scripts/measure.sh <identifiant du processus>`.
+Un dossier qui attend un message n'a besoin que de son serveur. La session démarre avec votre premier message.
+
+**Chaque session lance aussi sa propre copie de vos serveurs MCP locaux**, qui peuvent peser bien plus que Claude : cinq d'entre eux prenaient 607 Mo dans une de nos mesures. [Vous pouvez désactiver ceux dont un dossier n'a pas besoin](docs/fr/troubleshooting.md#une-session-utilise-beaucoup-de-mémoire). La mémoire est celle qu'affiche le Moniteur d'activité. Vous pouvez refaire la mesure avec `scripts/measure.sh <identifiant du processus>`.
 
 ## Sécurité
 

@@ -2,11 +2,17 @@
 
 ## Un serveur par dossier
 
-Claude Code fait tourner un serveur Remote Control par dossier. Chaque serveur ouvre au moins une session : chaque dossier actif coûte donc de la mémoire, voir les mesures dans le [README](../../README.fr.md#mémoire-et-processeur). Claude Nod vous prévient au-delà de 4 dossiers.
+Claude Code fait tourner un serveur Remote Control par dossier. Un serveur seul est léger, mais chaque session utilisée coûte de la mémoire : voir les mesures dans le [README](../../README.fr.md#mémoire-et-processeur). Claude Nod vous prévient au-delà de 4 dossiers.
 
 Si tous vos projets sont dans un même dossier, démarrez ce dossier : Claude peut travailler dans ses sous-dossiers. Démarrez un projet à part quand vous voulez ses propres sessions, permissions ou worktrees git.
 
 Deux serveurs ne peuvent pas partager un dossier. Si un `claude remote-control` y tourne déjà dans un terminal, Claude Nod vous le dit au lieu d'en lancer un second.
+
+## Des sessions à la demande
+
+Claude Code ouvre une session dès qu'un serveur démarre, avant que vous en ayez besoin. Claude Nod termine cette session si elle est inactive, et le premier message envoyé depuis votre téléphone la relance. La première réponse prend quelques secondes de plus.
+
+Pour garder une session toujours prête, désactivez **Démarrer les sessions à la demande** dans **Réglages** > **Général**. Une session que vous avez utilisée reste ouverte jusqu'à ce que vous la terminiez avec ✕ ou que vous arrêtiez le dossier.
 
 ## Réglages de chaque dossier
 

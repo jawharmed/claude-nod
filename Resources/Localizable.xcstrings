@@ -1858,6 +1858,16 @@
         }
       }
     },
+    "Start sessions on demand" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer les sessions à la demande"
+          }
+        }
+      }
+    },
     "Starting…" : {
       "localizations" : {
         "fr" : {
@@ -1964,6 +1974,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrêt…"
+          }
+        }
+      }
+    },
+    "The Claude desktop app already offers this folder to your phone. In its settings, under Code, set Remote Control to “Only continue existing sessions”." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app Claude pour Mac propose déjà ce dossier à votre téléphone. Dans ses réglages, section Code, réglez Remote Control sur « Only continue existing sessions »."
           }
         }
       }
@@ -2174,6 +2194,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bienvenue dans Claude Nod"
+          }
+        }
+      }
+    },
+    "When a folder starts, its session closes until you send a message. This saves a lot of memory, but the first answer takes a few more seconds." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand un dossier démarre, sa session se ferme jusqu’à votre premier message. Cela économise beaucoup de mémoire, mais la première réponse prend quelques secondes de plus."
           }
         }
       }

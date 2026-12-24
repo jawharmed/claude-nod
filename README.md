@@ -42,6 +42,7 @@ Then turn on [Require trusted devices](https://code.claude.com/docs/en/remote-co
 - **One server per folder**, each with its own permission mode, session limit and names. A warning appears above 4 folders.
 - **Clear problems.** Claude Code missing or too old, signed out, folder not trusted: one sentence and one button.
 - **Open another project from your phone** with the optional [`nod` command](docs/en/nod-command.md), limited to the folders you allow.
+- **Sessions on demand.** A folder that waits uses about 25 MB. Its session starts when you write to it.
 - **Sessions at a glance**: project, duration, memory, and a button to end each one.
 - **[Dashboard](docs/en/dashboard.md)** with activity, sessions and memory. The history stays on your Mac.
 - **[Sleep and battery](docs/en/sleep-and-battery.md)** options to keep the Mac awake, or to stop servers on battery.
@@ -57,9 +58,11 @@ Measured at rest over one minute, on an Intel Mac with macOS 15.8 and Claude Cod
 | Claude Nod, panel closed | 24 MB | 0.00 % |
 | Claude Nod, after opening and closing every window | 31 MB | 0.00 % |
 | One `claude remote-control` server | 25 MB | 0.08 % |
-| One idle session | 62 MB | 0.18 % |
+| One idle session, without its MCP servers | 62 MB | 0.18 % |
 
-Each active folder uses a server and at least one session, so about 87 MB at rest, and more while Claude works. "Memory" is the figure shown by Activity Monitor. You can repeat the test with `scripts/measure.sh <process id>`.
+A folder that waits for a message only needs its server. The session starts with your first message.
+
+**Each session also starts its own copy of your local MCP servers**, which can weigh much more than Claude: five of them took 607 MB in one of our measurements. [You can turn off the ones a folder doesn't need](docs/en/troubleshooting.md#a-session-uses-a-lot-of-memory). "Memory" is the figure shown by Activity Monitor. You can repeat the test with `scripts/measure.sh <process id>`.
 
 ## Security
 

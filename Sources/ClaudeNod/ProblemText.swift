@@ -50,6 +50,12 @@ extension ServerProblem {
                     """)
         case .alreadyRunning(nil):
             String(localized: "Remote Control already runs in this folder, outside Claude Nod. Stop it there first.")
+        case .servedByClaudeApp:
+            String(
+                localized: """
+                    The Claude desktop app already offers this folder to your phone. In its settings, under Code, \
+                    set Remote Control to “Only continue existing sessions”.
+                    """)
         case .blockedByOrganization:
             String(localized: "Your organization doesn't allow Remote Control. Ask an owner to turn it on.")
         case .unsupportedConfiguration(let detail):
@@ -72,7 +78,7 @@ extension ServerProblem {
         case .notSignedIn: .signIn
         case .folderNotTrusted, .confirmationNeeded: .approveInTerminal
         case .folderMissing, .homeFolderNotSupported: .removeFolder
-        case .alreadyRunning, .repeatedFailures, .noConnection, .other: .tryAgain
+        case .alreadyRunning, .servedByClaudeApp, .repeatedFailures, .noConnection, .other: .tryAgain
         case .wrongCredential, .blockedByOrganization, .unsupportedConfiguration: .showHelp
         }
     }
