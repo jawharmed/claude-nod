@@ -57,9 +57,9 @@ Measured at rest over one minute, on an Intel Mac with macOS 15.8 and Claude Cod
 | Claude Nod, panel closed | 24 MB | 0.00 % |
 | Claude Nod, after opening and closing every window | 31 MB | 0.00 % |
 | One `claude remote-control` server | 25 MB | 0.08 % |
-| One idle session | 62 MB | 0.18 % |
+| One idle session, without its MCP servers | 62 MB | 0.18 % |
 
-Each active folder uses a server and at least one session, so about 87 MB at rest, and more while Claude works. "Memory" is the figure shown by Activity Monitor. You can repeat the test with `scripts/measure.sh <process id>`.
+Each active folder uses a server and at least one session, so about 87 MB at rest, and more while Claude works. **Each session also starts its own copy of your local MCP servers**, which can weigh much more than Claude: five of them took 607 MB in one of our measurements. [You can turn off the ones a folder doesn't need](docs/en/troubleshooting.md#a-session-uses-a-lot-of-memory). "Memory" is the figure shown by Activity Monitor. You can repeat the test with `scripts/measure.sh <process id>`.
 
 ## Security
 

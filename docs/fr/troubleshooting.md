@@ -26,6 +26,12 @@ Quand quelque chose ne va pas, le panneau dit quoi et propose une action. Cette 
 
 Les sessions reviennent quand le même dossier redémarre dans les 4 heures environ. Au-delà, démarrez-en une nouvelle : l'ancienne conversation reste lisible dans l'app Claude.
 
+## Une session utilise beaucoup de mémoire
+
+Le chiffre du panneau compte tout ce que la session a lancé. L'essentiel vient souvent des serveurs MCP locaux, comme un navigateur ou un connecteur de base de données : chaque session lance sa propre copie, même si vous ne vous en servez pas.
+
+Pour en désactiver dans un seul dossier, lancez `claude` dans ce dossier, tapez `/mcp`, choisissez un serveur, puis **Disable**. Redémarrez le dossier dans Claude Nod pour appliquer le changement. Les serveurs restent disponibles dans vos autres projets.
+
 ## Pas de notification sur le téléphone
 
 C'est Claude Code qui les envoie, pas Claude Nod. Lancez `/config` dans Claude Code et vérifiez **Push when actions required**, puis les réglages de notifications de votre téléphone.
