@@ -1,0 +1,38 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look at [Troubleshooting](https://github.com/jawharmed/claude-nod/blob/main/docs/en/troubleshooting.md) first.
+        For a security problem, follow [SECURITY.md](https://github.com/jawharmed/claude-nod/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see the problem
+      placeholder: |
+        1. Start a folder
+        2. …
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Claude Nod (About window), `claude --version`, macOS, Intel or Apple silicon
+      placeholder: Claude Nod 1.0.0, Claude Code 2.1.357, macOS 15.8, Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of the log
+      description: Control-click the folder, then Show Log. Remove session links, folder paths and anything private.
+      render: text

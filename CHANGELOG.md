@@ -1,0 +1,19 @@
+# Changelog
+
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Menu bar app that runs `claude remote-control` in the background, one server per folder, without a terminal.
+- Servers that outlive the app, start again after a crash with a growing delay, and come back with the network or after sleep.
+- Checks before each start, with one corrective action per problem.
+- Settings for each folder: permission mode, new sessions, session limit and name prefix.
+- `nod` command, off by default, to open another project from a session.
+- Session list with duration and memory, QR code, dashboard, and private logs with rotation.
+- Options to keep the Mac awake and to choose what happens on battery.
+- Optional monitored service, compared with its latest GitHub release.
+- English and French interface and documentation.
+
+[Unreleased]: https://github.com/jawharmed/claude-nod/commits/main

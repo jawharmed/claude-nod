@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSHumanReadableCopyright" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "MIT License. Not affiliated with or endorsed by Anthropic." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Licence MIT. Non affilié à Anthropic ni approuvé par Anthropic." } }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Used only to check the monitored service you chose in the settings." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sert uniquement à vérifier le service surveillé que vous avez choisi dans les réglages." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

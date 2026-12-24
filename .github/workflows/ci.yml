@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the tests
+        run: swift test
+      - name: Drive the real launchd with a fake Claude Code
+        run: swift test --filter LaunchdTests
+        env:
+          NOD_LAUNCHD_TESTS: "1"
+
+  checks:
+    name: Style, texts and docs
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install shellcheck
+        run: command -v shellcheck || brew install --quiet shellcheck
+      - name: Check the style
+        run: scripts/lint.sh
+      - name: Check that both languages have the same docs
+        run: scripts/check-docs.sh
+      - name: Check that every text is translated
+        run: scripts/sync-strings.sh --check
+
+  package:
+    name: Package the app
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/build-app.sh
+      - run: scripts/package.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Claude-Nod
+          path: dist/Claude-Nod.dmg
+          retention-days: 7

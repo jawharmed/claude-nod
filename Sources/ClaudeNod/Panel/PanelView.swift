@@ -1,0 +1,49 @@
+import NodCore
+import SwiftUI
+
+struct PanelView: View {
+    @Environment(AppModel.self) private var model
+    @State private var isShowingCode = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if isShowingCode {
+                CodeView { isShowingCode = false }
+            } else {
+                PanelHeader()
+                Divider()
+                FolderSection()
+                if !sessions.isEmpty {
+                    Divider()
+                    SessionSection(sessions: sessions)
+                }
+                Divider()
+                StatusSection()
+                Divider()
+                PanelFooter { isShowingCode = true }
+            }
+        }
+        .frame(width: 360)
+        .task { await keepFresh() }
+    }
+
+    private var sessions: [SessionItem] {
+        model.manager.config.folders.flatMap { folder in
+            model.manager.state(of: folder.id).sessions.map { SessionItem(folder: folder, session: $0) }
+        }
+    }
+
+    /// Only while the panel is open: closing it cancels this task.
+    private func keepFresh() async {
+        while !Task.isCancelled {
+            await model.manager.refreshAll()
+            try? await Task.sleep(for: .seconds(5))
+        }
+    }
+}
+
+struct SessionItem: Identifiable {
+    let folder: FolderConfig
+    let session: NodCore.Session
+    var id: String { session.id }
+}
