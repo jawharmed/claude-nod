@@ -24,6 +24,8 @@ extension ServerProblem {
         switch self {
         case .claudeNotFound:
             String(localized: "Claude Code isn't installed, or Claude Nod can't find it.")
+        case .claudeTooSlow:
+            String(localized: "Claude Code took too long to answer. The Mac may be busy.")
         case .claudeOutdated(let found, let required):
             String(localized: "Claude Code \(found) is too old. Version \(required) or later is needed.")
         case .notSignedIn:
@@ -78,7 +80,7 @@ extension ServerProblem {
         case .notSignedIn: .signIn
         case .folderNotTrusted, .confirmationNeeded: .approveInTerminal
         case .folderMissing, .homeFolderNotSupported: .removeFolder
-        case .alreadyRunning, .servedByClaudeApp, .repeatedFailures, .noConnection, .other: .tryAgain
+        case .claudeTooSlow, .alreadyRunning, .servedByClaudeApp, .repeatedFailures, .noConnection, .other: .tryAgain
         case .wrongCredential, .blockedByOrganization, .unsupportedConfiguration: .showHelp
         }
     }

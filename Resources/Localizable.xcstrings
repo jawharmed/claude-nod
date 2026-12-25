@@ -447,6 +447,16 @@
         }
       }
     },
+    "Claude Code took too long to answer. The Mac may be busy." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code a mis trop de temps à répondre. Le Mac est peut-être occupé."
+          }
+        }
+      }
+    },
     "Claude Code uses %@. Remote Control only works with a claude.ai account: remove it, then sign in." : {
       "localizations" : {
         "fr" : {

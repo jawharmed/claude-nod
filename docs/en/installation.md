@@ -40,4 +40,4 @@ Quit Claude Nod and choose **Keep Running**, replace the app in **Applications**
 2. If you installed the `nod` command, open **Settings** > **nod Command** and click **Remove Command**.
 3. If you turned on **Open at login**, turn it off.
 4. Quit Claude Nod and move it to the Trash.
-5. To erase its data too, delete `~/Library/Application Support/ClaudeNod` and `~/Library/Logs/ClaudeNod`.
+5. To erase its data too, delete `~/Library/Application Support/ClaudeNod`, `~/Library/Logs/ClaudeNod` and `~/Library/Preferences/io.github.jawharmed.ClaudeNod.plist`.

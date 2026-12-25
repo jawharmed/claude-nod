@@ -3,6 +3,8 @@ import Foundation
 /// Why a server can't run. The app turns each case into a sentence and one corrective action.
 public enum ServerProblem: Error, Equatable, Sendable {
     case claudeNotFound
+    /// The Mac is probably busy, for example just after waking up.
+    case claudeTooSlow
     case claudeOutdated(found: String, required: String)
     case notSignedIn
     /// Another credential, such as `ANTHROPIC_API_KEY`, takes precedence over claude.ai.
@@ -24,7 +26,7 @@ public enum ServerProblem: Error, Equatable, Sendable {
     /// Retrying can't help until someone acts.
     public var needsAction: Bool {
         switch self {
-        case .other, .noConnection: false
+        case .other, .noConnection, .claudeTooSlow: false
         default: true
         }
     }
@@ -56,6 +58,12 @@ public enum ServerProblem: Error, Equatable, Sendable {
     }
 
     private static func isConnectionTrouble(_ line: String) -> Bool {
+        // These come before the server starts, with or without a prefix.
+        let checksThatNeedClaude = [
+            "Couldn't verify Remote Control eligibility", "Couldn't verify your organization's Remote Control policy",
+            "Remote credentials fetch failed",
+        ]
+        if checksThatNeedClaude.contains(where: line.contains) { return true }
         guard line.hasPrefix("Error: ") else { return false }
         return line.contains("Server unreachable") || line.contains("Couldn't verify your organization's policy")
             || line.contains(/\b(ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ENETUNREACH|EHOSTUNREACH)\b/)

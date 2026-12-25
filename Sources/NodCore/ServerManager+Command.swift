@@ -62,6 +62,13 @@ extension ServerManager {
     private func stopFromCommand(_ path: String) async -> ControlResponse {
         guard let folder = config.folders.first(where: { $0.path == path }), state(of: folder.id).phase != .stopped
         else { return ControlResponse(succeeded: false, message: "Remote Control isn't running in \(path).") }
+        await refreshAll()
+        // The app asks a person first. Here nobody can answer.
+        guard !state(of: folder.id).sessions.contains(where: { $0.isIdle == false }) else {
+            return ControlResponse(
+                succeeded: false,
+                message: "Claude is working in \(folder.name). Try again later, or stop it in Claude Nod, on the Mac.")
+        }
         await stop(folder.id)
         return ControlResponse(
             succeeded: true,
@@ -107,6 +114,7 @@ extension ServerManager {
             "Claude Code doesn't trust this folder yet. Someone must approve it on the Mac, in Claude Nod"
         case .confirmationNeeded: "Remote Control must be confirmed once on the Mac, in Claude Nod"
         case .claudeNotFound: "claude wasn't found on the Mac"
+        case .claudeTooSlow: "Claude Code took too long to answer on the Mac"
         case .claudeOutdated(let found, let required): "Claude Code \(found) is too old, \(required) is required"
         case .notSignedIn: "Claude Code is signed out on the Mac"
         case .wrongCredential(let name): "\(name) is set, but Remote Control needs a claude.ai sign-in"

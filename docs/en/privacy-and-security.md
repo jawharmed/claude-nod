@@ -21,7 +21,8 @@ A session on your phone acts on your Mac, with your user's rights. **Anyone who 
 | --- | --- |
 | `~/Library/Application Support/ClaudeNod` | Your settings and the history of the [dashboard](dashboard.md) |
 | `~/Library/Logs/ClaudeNod` | Server logs, 1 MB each with 3 older copies |
-| `~/Library/LaunchAgents` | One file per running folder, removed when it stops |
+| `~/Library/LaunchAgents` | One file per folder that is on, removed when you stop it |
+| `~/Library/Preferences/io.github.jawharmed.ClaudeNod.plist` | The size and position of the windows |
 
 Only your user can read these files. Claude Nod stores no password, token or API key. If your shell sets a proxy address, it goes into the LaunchAgent, because the server needs it: avoid putting a password in it.
 

@@ -40,4 +40,4 @@ Quittez Claude Nod en choisissant **Laisser actif**, remplacez l'app dans **Appl
 2. Si vous avez installé la commande `nod`, ouvrez **Réglages** > **Commande nod** et cliquez sur **Retirer la commande**.
 3. Si vous avez activé **Lancer à l'ouverture de session**, désactivez-le.
 4. Quittez Claude Nod et placez-le dans la corbeille.
-5. Pour effacer aussi ses données, supprimez `~/Library/Application Support/ClaudeNod` et `~/Library/Logs/ClaudeNod`.
+5. Pour effacer aussi ses données, supprimez `~/Library/Application Support/ClaudeNod`, `~/Library/Logs/ClaudeNod` et `~/Library/Preferences/io.github.jawharmed.ClaudeNod.plist`.

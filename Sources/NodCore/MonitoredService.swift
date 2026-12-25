@@ -74,12 +74,16 @@ public protocol HTTPFetching: Sendable {
 }
 
 public struct HTTPFetcher: HTTPFetching {
+    /// A version number needs far less.
+    private static let maximumSize = 1024 * 1024
+
     public init() {}
 
     public func data(from url: URL) async throws -> Data {
         // An ephemeral session leaves no cookies or cache behind.
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 15
+        configuration.timeoutIntervalForResource = 30
         let session = URLSession(configuration: configuration)
         defer { session.finishTasksAndInvalidate() }
         var request = URLRequest(url: url)
@@ -88,6 +92,7 @@ public struct HTTPFetcher: HTTPFetching {
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw URLError(.badServerResponse)
         }
+        guard data.count <= Self.maximumSize else { throw URLError(.dataLengthExceedsMaximum) }
         return data
     }
 }

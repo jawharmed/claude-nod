@@ -65,6 +65,8 @@ public final class ServerManager {
     /// Leaves a message that waited for the server the time to reach its session.
     private static let releaseDelay: TimeInterval = 5
     private static let releaseAttempts = 6
+    /// Processor time that shows a session at work while its activity is being read.
+    private static let workingProcessorTime: TimeInterval = 0.2
     /// An idle session uses well under a second of processor time in five minutes.
     private static let idleProcessorTime: TimeInterval = 2
 
@@ -79,6 +81,8 @@ public final class ServerManager {
     @ObservationIgnored public var onSessionStarted: () -> Void = {}
 
     @ObservationIgnored private var runtimes: [UUID: Runtime] = [:]
+    /// The last launchd operation of each folder. The next one waits for it.
+    @ObservationIgnored private var operations: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var installation: ClaudeInstallation?
     @ObservationIgnored private let dependencies: Dependencies
 
@@ -163,20 +167,36 @@ public final class ServerManager {
         do throws(ServerProblem) {
             let claude = try await prepare(folder)
             guard isCurrent(generation, id) else { return }
-            let offset = try await launchAgent(for: folder, claude: claude)
-            guard isCurrent(generation, id) else { return }
+            let started = await exclusively(id) { await self.launchAgent(for: folder, claude: claude, generation) }
+            guard let offset = try started.get(), isCurrent(generation, id) else { return }
             let status = await dependencies.launch.status(dependencies.paths.label(for: id))
             guard isCurrent(generation, id) else { return }
             follow(id, pid: status?.pid, logOffset: offset)
             if config.startsSessionsOnDemand, folder.spawnMode != .singleSession { releaseFirstSession(id) }
         } catch {
-            if isCurrent(generation, id) { fail(id, with: error) }
+            guard isCurrent(generation, id) else { return }
+            recover(id, from: error, ranFor: 0)
         }
+    }
+
+    /// Runs one launchd operation at a time per folder, so a stop always finds the server
+    /// that a start was still creating.
+    private func exclusively<Value: Sendable>(
+        _ id: UUID, _ operation: @escaping @MainActor () async -> Value
+    ) async -> Value {
+        let previous = operations[id]
+        let current = Task {
+            await previous?.value
+            return await operation()
+        }
+        operations[id] = Task { _ = await current.value }
+        return await current.value
     }
 
     /// Everything that can be checked before starting.
     private func prepare(_ folder: FolderConfig) async throws(ServerProblem) -> ClaudeInstallation {
-        guard FolderPolicy.realPath(folder.path) != nil else { throw .folderMissing }
+        // A link put in place of the folder could lead anywhere.
+        guard FolderPolicy.realPath(folder.path) == folder.path else { throw .folderMissing }
         let claude = try await dependencies.claude.installation(customPath: config.claudePath)
         installation = claude
         if let duplicate = await otherServer(in: folder) { throw .alreadyRunning(pid: duplicate) }
@@ -191,14 +211,15 @@ public final class ServerManager {
             .first { $0.pid != own && FolderPolicy.realPath($0.directory) == path }?.pid
     }
 
-    /// Returns where this run starts in the log.
+    /// Returns where this run starts in the log, or `nil` if a newer operation took over.
     private func launchAgent(
-        for folder: FolderConfig, claude: ClaudeInstallation
-    ) async throws(ServerProblem) -> UInt64 {
+        for folder: FolderConfig, claude: ClaudeInstallation, _ generation: Int
+    ) async -> Result<UInt64?, ServerProblem> {
         let paths = dependencies.paths
         let label = paths.label(for: folder.id)
         do {
             await unloadAndWait(label)
+            guard isCurrent(generation, folder.id) else { return .success(nil) }
             let log = paths.logFile(for: folder.id)
             try log.prepareForStart()
             let offset = log.size
@@ -208,11 +229,11 @@ public final class ServerManager {
             try agent.write(to: paths.agentFile(for: folder.id))
             try await dependencies.launch.load(paths.agentFile(for: folder.id))
             try await dependencies.launch.start(label)
-            return offset
+            return .success(offset)
         } catch let error as LaunchError {
-            throw .other(error.message)
+            return .failure(.other(error.message))
         } catch {
-            throw .other(error.localizedDescription)
+            return .failure(.other(error.localizedDescription))
         }
     }
 
@@ -250,6 +271,7 @@ public final class ServerManager {
         if folder(id)?.isTemporary == true, state(of: id).phase == .stopped {
             states[id] = nil
             runtimes[id] = nil
+            dependencies.paths.logFile(for: id).remove()
             updateConfig { $0.folders.removeAll { $0.id == id } }
         }
     }
@@ -265,8 +287,10 @@ public final class ServerManager {
         let wasUp = state(of: id).phase.isUp
         let generation = beginOperation(id)
         states[id, default: ServerState()].phase = .stopping
-        await unloadAndWait(dependencies.paths.label(for: id))
-        try? FileManager.default.removeItem(at: dependencies.paths.agentFile(for: id))
+        await exclusively(id) {
+            await self.unloadAndWait(self.dependencies.paths.label(for: id))
+            try? FileManager.default.removeItem(at: self.dependencies.paths.agentFile(for: id))
+        }
         if wasUp { record(.serverStopped, folder: id) }
         guard isCurrent(generation, id) else { return }
         clear(id, phase: phase)
@@ -322,6 +346,7 @@ public final class ServerManager {
             // Reading the log again recovers the links and the connection state.
             follow(folder.id, pid: pid, logOffset: 0)
         }
+        if isPausedOnBattery { await pauseEngaged() }
         await startMissing()
     }
 
@@ -343,7 +368,7 @@ public final class ServerManager {
         let ids = config.folders.filter(\.isActive).map(\.id).filter { id in
             switch state(of: id).phase {
             case .stopped, .waitingForNetwork, .pausedOnBattery, .retrying: true
-            case .failed(.repeatedFailures), .failed(.other): true
+            case .failed(.repeatedFailures), .failed(.other), .failed(.claudeTooSlow): true
             default: false
             }
         }
@@ -374,10 +399,16 @@ public final class ServerManager {
         guard isPaused != isPausedOnBattery else { return }
         isPausedOnBattery = isPaused
         if isPaused {
-            await forEach(engagedFolders.map(\.id)) { await self.shutDown($0, endingIn: .pausedOnBattery) }
+            await pauseEngaged()
+            // The charger may have come back while the servers were stopping.
+            if !isPausedOnBattery { await startMissing() }
         } else {
             await startMissing()
         }
+    }
+
+    private func pauseEngaged() async {
+        await forEach(engagedFolders.map(\.id)) { await self.shutDown($0, endingIn: .pausedOnBattery) }
     }
 
     // MARK: - Events
@@ -442,9 +473,11 @@ public final class ServerManager {
             clear(id, phase: .retrying(at: dependencies.now().addingTimeInterval(delay)))
             scheduleLaunch(id, after: delay)
         case .giveUp, nil:
-            var message: String?
-            if case .other(let text) = problem { message = text }
-            fail(id, with: .repeatedFailures(lastMessage: message))
+            switch problem {
+            case .claudeTooSlow: fail(id, with: .claudeTooSlow)
+            case .other(let message): fail(id, with: .repeatedFailures(lastMessage: message))
+            default: fail(id, with: .repeatedFailures(lastMessage: nil))
+            }
         }
     }
 
@@ -514,9 +547,12 @@ public final class ServerManager {
         let details = await dependencies.claude.sessionDetails(using: installation)
         for id in states.keys {
             for index in state(of: id).sessions.indices {
-                guard let detail = details[state(of: id).sessions[index].pid] else { continue }
-                states[id]?.sessions[index].name = detail.name
-                states[id]?.sessions[index].isIdle = detail.isIdle
+                let detail = details[state(of: id).sessions[index].pid]
+                if let name = detail?.name { states[id]?.sessions[index].name = name }
+                // An old answer would be a guess, and an idle session can be ended.
+                if state(of: id).sessions[index].isIdle != detail?.isIdle {
+                    states[id]?.sessions[index].isIdle = detail?.isIdle
+                }
             }
         }
     }
@@ -537,16 +573,22 @@ public final class ServerManager {
     /// hundreds of megabytes. Ending it while nobody uses it frees them, and a message starts it again.
     /// `--no-create-session-in-dir` would be simpler, but then no session survives a restart.
     private func releaseFirstSession(_ id: UUID) {
-        let sleep = dependencies.sleep
+        let (sleep, inspector) = (dependencies.sleep, dependencies.inspector)
         runtimes[id]?.release = Task { [weak self] in
             for _ in 0..<Self.releaseAttempts {
                 guard (try? await sleep(Self.releaseDelay)) != nil, !Task.isCancelled, let self else { return }
+                self.refresh(id)
+                guard let pid = self.state(of: id).sessions.first?.pid else { continue }
+                let before = inspector.processorTime(ofTree: pid)
                 await self.refreshAll()
                 guard !Task.isCancelled else { return }
                 let sessions = self.state(of: id).sessions
-                // Not listed yet, or its activity is still unknown: look again.
-                guard let first = sessions.first, let isIdle = first.isIdle else { continue }
-                if isIdle, sessions.count == 1 { self.endSession(first, in: id) }
+                // Its activity is still unknown: look again.
+                guard let first = sessions.first, first.pid == pid, let isIdle = first.isIdle else { continue }
+                guard isIdle, sessions.count == 1 else { return }
+                // A message may have come since the answer, or its MCP servers are still starting.
+                guard inspector.processorTime(ofTree: pid) - before < Self.workingProcessorTime else { continue }
+                self.endSession(first, in: id)
                 return
             }
         }

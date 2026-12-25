@@ -117,4 +117,30 @@ import Testing
         server.stop()
         #expect(throws: (any Error).self) { try ControlClient.send(request, to: socket) }
     }
+
+    @Test func waitsForAnAppThatOpensAfterACrash() async throws {
+        let temporary = try TemporaryFolder()
+        let socket = temporary.url.appending(path: "nod.sock")
+        try leaveAStaleSocket(at: socket)
+        let request = ControlRequest(action: .status, directory: "/")
+        #expect {
+            try ControlClient.send(request, to: socket)
+        } throws: {
+            ControlClient.isNobodyListening($0)
+        }
+
+        let answer = Task.detached { try ControlClient.send(request, to: socket, waitingUpTo: 5) }
+        try await Task.sleep(for: .milliseconds(300))
+        let server = try ControlServer(socket: socket) { _ in ControlResponse(succeeded: true, message: "ready") }
+        #expect(try await answer.value.message == "ready")
+        server.stop()
+    }
+
+    /// Closing a bound socket leaves its file, as a crash does.
+    private func leaveAStaleSocket(at url: URL) throws {
+        let descriptor = try ControlSocket.open()
+        defer { close(descriptor) }
+        let address = try ControlSocket.address(for: url.path)
+        #expect(ControlSocket.withAddress(address) { bind(descriptor, $0, $1) } == 0)
+    }
 }

@@ -27,6 +27,20 @@ import Testing
         #expect(folder.capacity == 32)
     }
 
+    /// What an older version saved, before a setting was added.
+    @Test func aMissingSettingDoesNotResetTheOthers() throws {
+        let temporary = try TemporaryFolder()
+        let store = ConfigStore(file: temporary.url.appending(path: "config.json"))
+        let json = """
+            {"command": {"isEnabled": true, "roots": ["/Projects"]}, "service": {"isEnabled": true, "name": "Home"}}
+            """
+        try Data(json.utf8).write(to: store.file)
+        let config = store.load()
+        #expect(config.command == CommandConfig(isEnabled: true, roots: ["/Projects"], idleMinutes: 60))
+        #expect(config.service.name == "Home")
+        #expect(config.service.checkEveryHours == 6)
+    }
+
     @Test func setsADamagedFileAside() throws {
         let temporary = try TemporaryFolder()
         let store = ConfigStore(file: temporary.url.appending(path: "config.json"))

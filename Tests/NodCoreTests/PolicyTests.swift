@@ -89,6 +89,14 @@ import Testing
         }
     }
 
+    @Test func aRootMustNotHoldTheHomeFolder() throws {
+        let home = try temporary.makeFolder("projects")
+        #expect(FolderPolicy.isTooBroad("/", home: home))
+        #expect(FolderPolicy.isTooBroad(temporary.url.path, home: home))
+        #expect(FolderPolicy.isTooBroad(home, home: home))
+        #expect(!FolderPolicy.isTooBroad("\(home)/my-app", home: home))
+    }
+
     @Test func staysClosedUntilEnabled() {
         let disabled = FolderPolicy(config: CommandConfig(isEnabled: false, roots: [root]))
         #expect(throws: FolderPolicy.Violation.disabled) { try disabled.resolve("my-app", from: root) }

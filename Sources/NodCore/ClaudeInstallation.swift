@@ -81,9 +81,13 @@ public struct ClaudeProvider: ClaudeProviding {
         guard let path = locate(customPath: customPath, searchPath: environment["PATH"] ?? "") else {
             throw .claudeNotFound
         }
-        guard let output = try? await runner.run(path, ["--version"], environment: environment),
-            let version = ReleaseVersion(output.text)
-        else { throw .claudeNotFound }
+        let output: CommandResult
+        do {
+            output = try await runner.run(path, ["--version"], environment: environment)
+        } catch {
+            throw error as? CommandError == .timedOut ? .claudeTooSlow : .claudeNotFound
+        }
+        guard let version = ReleaseVersion(output.text) else { throw .claudeNotFound }
         guard version >= ReleaseVersion(Self.minimumVersion)! else {
             throw .claudeOutdated(found: version.description, required: Self.minimumVersion)
         }

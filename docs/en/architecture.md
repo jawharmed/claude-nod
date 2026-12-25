@@ -52,4 +52,4 @@ Each session is a child process of the server, with its identifier in its argume
 
 ## The nod socket
 
-`nod` and the app talk through a Unix socket that only your user can open. The app also checks the user of each connection. A request holds an action and a folder, nothing else: there is no way to ask for a permission mode.
+`nod` and the app talk through a Unix socket that only your user can open. The app also checks the user of each connection. A request holds an action, a folder and the directory it comes from, nothing else: there is no way to ask for a permission mode.

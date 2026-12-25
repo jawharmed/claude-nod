@@ -14,10 +14,12 @@ Anyone who can use your Claude account can act on your Mac through Remote Contro
 
 - `bypassPermissions` is never offered, and is ignored if it appears in the settings file.
 - Only the user can approve a folder, in a terminal, by answering Claude Code.
-- `nod` is off by default. It only reaches subfolders of the folders you allow, after links and `..` are resolved. It can't change a permission mode or approve a folder.
+- `nod` is off by default. It only reaches subfolders of the folders you allow, after links and `..` are resolved. It can't change a permission mode, approve a folder, or stop a session that is working.
 - `nod` talks to the app through a socket that only the current user can open. Nothing listens on the network.
 - Processes start with a list of arguments, never through a shell command built as text.
 - Settings, history and logs are readable by the current user only. No secret is stored.
+
+Claude Code trusts the subfolders of a folder you approved, unless they are git repositories of their own. A session that can write there can also add settings, such as hooks, that run commands when a session starts. Approve your projects one by one if this matters to you.
 
 Software that already runs with your user's rights is outside this scope: it could use `claude` directly.
 

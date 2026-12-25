@@ -42,6 +42,11 @@ import Testing
         #expect(plist["KeepAlive"] as? Bool == false)
     }
 
+    /// A private umask reached every session: files made by Claude were unreadable by a web server.
+    @Test func leavesThePermissionsOfNewFilesAlone() throws {
+        #expect(try contents(of: FolderConfig(path: "/Projects/my-app"))["Umask"] == nil)
+    }
+
     @Test func onlyTheUserCanReadTheFile() throws {
         let temporary = try TemporaryFolder()
         let file = temporary.url.appending(path: "agent.plist")

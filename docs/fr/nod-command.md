@@ -25,13 +25,14 @@ Pour que Claude connaisse la commande partout, ajoutez ceci à votre propre `~/.
 
 ```markdown
 Pour ouvrir Remote Control dans un autre projet de ce Mac, lance `nod start <dossier>`.
-`nod status` liste les dossiers. `nod stop <dossier>` en arrête un.
+`nod status` montre les dossiers déjà présents dans Claude Nod. `nod stop <dossier>` en arrête un.
 ```
 
 ## Limites
 
 - `nod` n'ouvre que des dossiers situés **à l'intérieur** de ceux que vous autorisez, jamais un dossier autorisé lui-même. Les liens et les `..` sont résolus d'abord : ils ne permettent pas d'en sortir.
-- `nod` ne peut pas approuver un dossier. La première fois, approuvez le projet sur le Mac.
+- `nod` ne peut pas approuver un dossier. Claude Code demande votre accord sur le Mac la première fois, sauf dans un sous-dossier d'un dossier approuvé, s'il n'est pas lui-même un dépôt git. Claude Code lui fait alors déjà confiance, y compris aux commandes de ses réglages `.claude`.
+- `nod stop` n'interrompt jamais Claude pendant qu'il travaille.
 - `nod` ne peut pas changer un mode de permission. Un nouveau projet utilise la validation manuelle, et un projet de votre liste garde ses réglages.
 - Un dossier ouvert par `nod` s'arrête après une heure sans activité. Vous pouvez changer cette durée dans les réglages. Elle est approximative : Claude Nod vérifie toutes les 5 minutes.
 - Un dossier absent de votre liste quitte le panneau une fois arrêté.
