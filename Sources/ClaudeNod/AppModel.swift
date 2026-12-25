@@ -24,6 +24,8 @@ final class AppModel {
     /// Questions the user is answering in a terminal.
     var openQuestions: [TerminalQuestion: Task<Void, Never>] = [:]
     private(set) var isRestarting = false
+    var settingsPane: SettingsPane? = .general
+    var helpTopic: HelpTopic? = .gettingStarted
     @ObservationIgnored private var controlServer: ControlServer?
 
     /// Often enough for the memory chart, rare enough to cost nothing.
@@ -72,6 +74,16 @@ final class AppModel {
     }
 
     var showPanel: () -> Void = {}
+
+    func showSettings(_ pane: SettingsPane) {
+        settingsPane = pane
+        windows.show(.settings)
+    }
+
+    func showHelp(_ topic: HelpTopic) {
+        helpTopic = topic
+        windows.show(.help)
+    }
 
     // MARK: - Reactions
 

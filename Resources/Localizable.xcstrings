@@ -91,12 +91,62 @@
         }
       }
     },
+    "A page of your service that answers without signing in. It often ends with /health." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une page de votre service qui répond sans connexion. Elle finit souvent par /health."
+          }
+        }
+      }
+    },
+    "A project opened this way stops after an hour without activity. You can change this in the settings." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un projet ouvert ainsi s’arrête après une heure sans activité. Vous pouvez changer cette durée dans les réglages."
+          }
+        }
+      }
+    },
+    "A session doesn't come back" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une session ne revient pas"
+          }
+        }
+      }
+    },
+    "A sleeping Mac can't answer your phone. Turn on **Keep this Mac awake** in the panel: it works while a folder is running, and the display can still turn off." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Mac en veille ne peut pas répondre à votre téléphone. Cochez **Empêcher la mise en veille** dans le panneau : cela agit tant qu’un dossier est actif, et l’écran peut toujours s’éteindre."
+          }
+        }
+      }
+    },
     "About Claude Nod" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos de Claude Nod"
+          }
+        }
+      }
+    },
+    "Account and Notifications" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compte et notifications"
           }
         }
       }
@@ -117,6 +167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps d’activité"
+          }
+        }
+      }
+    },
+    "Acts on one folder. The button at the top acts on all of them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agit sur un seul dossier. Le bouton du haut agit sur tous."
           }
         }
       }
@@ -147,6 +207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse"
+          }
+        }
+      }
+    },
+    "After you restart this Mac" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après un redémarrage du Mac"
           }
         }
       }
@@ -261,6 +331,16 @@
         }
       }
     },
+    "Buttons" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons"
+          }
+        }
+      }
+    },
     "Can't reach Claude, retrying" : {
       "localizations" : {
         "fr" : {
@@ -291,6 +371,16 @@
         }
       }
     },
+    "Changes apply the next time the folder starts." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les changements s’appliquent au prochain démarrage du dossier."
+          }
+        }
+      }
+    },
     "Check Now" : {
       "localizations" : {
         "fr" : {
@@ -307,6 +397,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifier toutes les"
+          }
+        }
+      }
+    },
+    "Check its name, your network or your VPN." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez son nom, votre réseau ou votre VPN."
+          }
+        }
+      }
+    },
+    "Check that the Mac is awake, with its lid open." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez que le Mac n’est pas en veille et que son capot est ouvert."
+          }
+        }
+      }
+    },
+    "Check that this Mac uses the same account as your phone." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez que ce Mac utilise le même compte que votre téléphone."
           }
         }
       }
@@ -527,6 +647,16 @@
         }
       }
     },
+    "Claude Nod Help" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide Claude Nod"
+          }
+        }
+      }
+    },
     "Claude Nod always asks while Claude is working." : {
       "localizations" : {
         "fr" : {
@@ -667,6 +797,26 @@
         }
       }
     },
+    "Click **Allow a Folder…** and choose the folder that holds your projects." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur **Autoriser un dossier…** et choisissez le dossier qui contient vos projets."
+          }
+        }
+      }
+    },
+    "Click **Show Log** and read the last lines: they usually say why." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur **Afficher le log** et lisez les dernières lignes : elles disent souvent pourquoi."
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "fr" : {
@@ -683,6 +833,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commande"
+          }
+        }
+      }
+    },
+    "Control-click a folder to restart it, open it in Claude, show its log or remove it from the list." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites un clic droit sur un dossier pour le redémarrer, l’ouvrir dans Claude, afficher son log ou le retirer de la liste."
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
           }
         }
       }
@@ -727,6 +897,16 @@
         }
       }
     },
+    "Describe the problem on GitHub. The page is public: remove links and names from a log before you share it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Décrivez le problème sur GitHub. La page est publique : retirez les liens et les noms d’un log avant de le partager."
+          }
+        }
+      }
+    },
     "Documentation" : {
       "localizations" : {
         "fr" : {
@@ -767,6 +947,26 @@
         }
       }
     },
+    "Each session gets its own copy of the project, so they don't get in each other's way. The folder must be a git repository." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque session a sa propre copie du projet, donc elles ne se gênent pas. Le dossier doit être un dépôt git."
+          }
+        }
+      }
+    },
+    "Each session starts its own copy of your MCP servers, such as a browser or a database connector, even if you don't use them. Together they often weigh more than Claude." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque session lance sa propre copie de vos serveurs MCP, comme un navigateur ou un connecteur de base de données, même si vous ne vous en servez pas. Ensemble, ils pèsent souvent plus que Claude."
+          }
+        }
+      }
+    },
     "Edit" : {
       "localizations" : {
         "fr" : {
@@ -793,6 +993,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminer la session"
+          }
+        }
+      }
+    },
+    "End the sessions you no longer need with ✕ in the panel." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminez les sessions dont vous n’avez plus besoin avec ✕ dans le panneau."
           }
         }
       }
@@ -907,6 +1117,16 @@
         }
       }
     },
+    "Folders and Permissions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossiers et permissions"
+          }
+        }
+      }
+    },
     "Folders start again when you plug in. Sessions come back if that takes less than about 4 hours." : {
       "localizations" : {
         "fr" : {
@@ -923,6 +1143,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les dossiers qui étaient actifs redémarrent à l’ouverture de session."
+          }
+        }
+      }
+    },
+    "Frees its memory. A message from your phone brings the session back." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libère sa mémoire. Un message depuis votre téléphone relance la session."
           }
         }
       }
@@ -957,6 +1187,16 @@
         }
       }
     },
+    "Get notifications on your phone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recevoir les notifications sur votre téléphone"
+          }
+        }
+      }
+    },
     "Get their own git worktree" : {
       "localizations" : {
         "fr" : {
@@ -967,12 +1207,42 @@
         }
       }
     },
+    "Getting Started" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premiers pas"
+          }
+        }
+      }
+    },
     "GitHub repository" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dépôt GitHub"
+          }
+        }
+      }
+    },
+    "Good to know" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon à savoir"
+          }
+        }
+      }
+    },
+    "Help" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide"
           }
         }
       }
@@ -1037,12 +1307,182 @@
         }
       }
     },
+    "If Claude Code doesn't trust the project yet, you must approve it on this Mac first." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si Claude Code n’a pas encore votre accord pour ce projet, vous devez d’abord l’approuver sur ce Mac."
+          }
+        }
+      }
+    },
+    "If it doesn't work" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cela ne marche pas"
+          }
+        }
+      }
+    },
+    "If the panel says **Reconnecting…**, wait a moment, or click the round arrow at the top to restart." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le panneau affiche **Reconnexion…**, attendez un moment, ou cliquez sur la flèche ronde du haut pour redémarrer."
+          }
+        }
+      }
+    },
+    "If the panel says that Claude Code doesn't trust this folder, click **Approve in Terminal…** and answer the question. When you see “Connected”, press Control-C. You do this once per folder." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le panneau dit que Claude Code n’a pas votre accord pour ce dossier, cliquez sur **Approuver dans le terminal…** et répondez à la question. Quand « Connected » s’affiche, faites Contrôle-C. C’est à faire une fois par dossier."
+          }
+        }
+      }
+    },
+    "If you host a web service, the panel can show whether it answers and whether GitHub has a newer version. If you don't, leave this off." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous hébergez un service web, le panneau peut montrer s’il répond et si une version plus récente existe sur GitHub. Sinon, laissez cette option désactivée."
+          }
+        }
+      }
+    },
+    "If your SSH key has a passphrase, load it. macOS then remembers the passphrase. Use the file name of your own key." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si votre clé SSH a une phrase secrète, chargez-la. macOS retient ensuite cette phrase. Mettez le nom du fichier de votre propre clé."
+          }
+        }
+      }
+    },
+    "If your projects are all in one folder, add only that one: Claude can work in everything inside. Add a project separately when it needs its own sessions or permissions." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tous vos projets sont dans un même dossier, ajoutez seulement celui-ci : Claude peut travailler dans tout ce qu’il contient. Ajoutez un projet à part quand il lui faut ses propres sessions ou permissions."
+          }
+        }
+      }
+    },
+    "In **Settings** > **Sessions on a Server**, turn on **Show the sessions of a server**, type the name you use after `ssh`, then click **Check Now**." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans **Réglages** > **Sessions d’un serveur**, activez **Afficher les sessions d’un serveur**, saisissez le nom que vous tapez après `ssh`, puis cliquez sur **Vérifier maintenant**."
+          }
+        }
+      }
+    },
+    "In **Settings** > **nod Command**, turn on **Allow the nod command**." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans **Réglages** > **Commande nod**, activez **Autoriser la commande nod**."
+          }
+        }
+      }
+    },
+    "In Terminal, connect once, with the name of your server. Accept its identity if you're asked to." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le Terminal, connectez-vous une fois, avec le nom de votre serveur. Acceptez son identité si on vous le demande."
+          }
+        }
+      }
+    },
+    "In Terminal, go to the folder and open Claude Code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le Terminal, allez dans le dossier et ouvrez Claude Code."
+          }
+        }
+      }
+    },
+    "In Terminal, open Claude Code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le Terminal, ouvrez Claude Code."
+          }
+        }
+      }
+    },
+    "In the panel, Control-click the folder and choose **Restart**." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le panneau, faites un clic droit sur le dossier et choisissez **Redémarrer**."
+          }
+        }
+      }
+    },
+    "In the panel, click **Add Folder…** and choose the folder that holds your projects." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le panneau, cliquez sur **Ajouter un dossier…** et choisissez le dossier qui contient vos projets."
+          }
+        }
+      }
+    },
+    "Install Claude Code on the server, for the user you connect with." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installez Claude Code sur le serveur, pour l’utilisateur avec lequel vous vous connectez."
+          }
+        }
+      }
+    },
     "Install Command" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installer la commande"
+          }
+        }
+      }
+    },
+    "Its folder, how long it has been open, and the memory it uses." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son dossier, depuis combien de temps elle est ouverte, et la mémoire qu’elle utilise."
+          }
+        }
+      }
+    },
+    "Keep **Start sessions on demand** on: a folder that waits for a message then uses about 25 MB." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laissez **Démarrer les sessions à la demande** activé : un dossier qui attend un message utilise alors environ 25 Mo."
           }
         }
       }
@@ -1063,6 +1503,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laisser actif"
+          }
+        }
+      }
+    },
+    "Keep the Mac reachable" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder le Mac joignable"
           }
         }
       }
@@ -1093,6 +1543,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laisser le Mac se mettre en veille"
+          }
+        }
+      }
+    },
+    "Load your key again. You don't need to type its passphrase." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechargez votre clé. Vous n’avez pas à retaper sa phrase secrète."
           }
         }
       }
@@ -1157,6 +1617,16 @@
         }
       }
     },
+    "Messages in the panel" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages du panneau"
+          }
+        }
+      }
+    },
     "Minimize" : {
       "localizations" : {
         "fr" : {
@@ -1183,6 +1653,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Service surveillé"
+          }
+        }
+      }
+    },
+    "More actions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres actions"
+          }
+        }
+      }
+    },
+    "My phone gets no answer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon téléphone n’a pas de réponse"
           }
         }
       }
@@ -1347,6 +1837,16 @@
         }
       }
     },
+    "Nothing to do. The folder comes back with the network." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à faire. Le dossier revient avec le réseau."
+          }
+        }
+      }
+    },
     "Nothing to show yet" : {
       "localizations" : {
         "fr" : {
@@ -1398,6 +1898,46 @@
         }
       }
     },
+    "On your phone, allow notifications for the Claude app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur votre téléphone, autorisez les notifications de l’app Claude."
+          }
+        }
+      }
+    },
+    "On your phone, open the Claude app, then **Code**. Your session is in the list. You can also click **QR Code** in the panel and scan it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur votre téléphone, ouvrez l’app Claude, puis **Code**. Votre session est dans la liste. Vous pouvez aussi cliquer sur **QR code** dans le panneau et le scanner."
+          }
+        }
+      }
+    },
+    "On your phone, write this to Claude, with the name of your project:" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur votre téléphone, écrivez ceci à Claude, avec le nom de votre projet :"
+          }
+        }
+      }
+    },
+    "One folder or several?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dossier ou plusieurs ?"
+          }
+        }
+      }
+    },
     "Online" : {
       "localizations" : {
         "fr" : {
@@ -1438,6 +1978,26 @@
         }
       }
     },
+    "Only one app can serve a folder. In the settings of the Claude app, under Code, set Remote Control to “Only continue existing sessions”, then click **Try Again**." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une seule app peut servir un dossier. Dans les réglages de l’app Claude, sous Code, réglez Remote Control sur « Only continue existing sessions », puis cliquez sur **Réessayer**."
+          }
+        }
+      }
+    },
+    "Only the address is required. Without the other two, the panel only says whether it answers." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seule l’adresse est obligatoire. Sans les deux autres, le panneau dit seulement si le service répond."
+          }
+        }
+      }
+    },
     "Open Claude Account Settings" : {
       "localizations" : {
         "fr" : {
@@ -1454,6 +2014,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir les réglages…"
+          }
+        }
+      }
+    },
+    "Open These Settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir ces réglages"
+          }
+        }
+      }
+    },
+    "Open a Project from Your Phone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir un projet à distance"
           }
         }
       }
@@ -1504,6 +2084,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres sessions sur ce Mac"
+          }
+        }
+      }
+    },
+    "Other ways" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres moyens"
           }
         }
       }
@@ -1638,6 +2228,16 @@
         }
       }
     },
+    "Read More on GitHub" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus sur GitHub"
+          }
+        }
+      }
+    },
     "Ready" : {
       "comment" : "State of a folder that waits for a message",
       "localizations" : {
@@ -1665,6 +2265,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rétablir"
+          }
+        }
+      }
+    },
+    "Remote Control already runs in this folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remote Control tourne déjà dans ce dossier"
           }
         }
       }
@@ -1759,6 +2369,16 @@
         }
       }
     },
+    "Report a Problem" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler un problème"
+          }
+        }
+      }
+    },
     "Restart" : {
       "localizations" : {
         "fr" : {
@@ -1799,6 +2419,16 @@
         }
       }
     },
+    "Restarts every running folder, for example after an update of Claude Code. Sessions come back." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redémarre tous les dossiers actifs, par exemple après une mise à jour de Claude Code. Les sessions reviennent."
+          }
+        }
+      }
+    },
     "Right now a folder uses about %@, more while Claude works." : {
       "localizations" : {
         "fr" : {
@@ -1815,6 +2445,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faire tourner %lld dossiers à la fois ?"
+          }
+        }
+      }
+    },
+    "Run nod start my-app and give me the link." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lance nod start my-app et donne-moi le lien."
           }
         }
       }
@@ -1899,6 +2539,16 @@
         }
       }
     },
+    "Sessions come back when the folder starts again within about 4 hours. After that, start a new one. You can still read the old conversation in the Claude app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sessions reviennent si le dossier redémarre dans les 4 heures environ. Au-delà, démarrez-en une nouvelle. L’ancienne conversation reste lisible dans l’app Claude."
+          }
+        }
+      }
+    },
     "Sessions on %@" : {
       "localizations" : {
         "fr" : {
@@ -1945,6 +2595,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les sessions ne répondront plus sur votre téléphone. Redémarrez le même dossier dans les 4 heures environ pour les retrouver."
+          }
+        }
+      }
+    },
+    "Set it up" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer"
           }
         }
       }
@@ -2049,6 +2709,16 @@
         }
       }
     },
+    "Solve a Problem" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résoudre un problème"
+          }
+        }
+      }
+    },
     "Source Code" : {
       "localizations" : {
         "fr" : {
@@ -2109,6 +2779,16 @@
         }
       }
     },
+    "Start or stop" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer ou arrêter"
+          }
+        }
+      }
+    },
     "Start sessions on demand" : {
       "localizations" : {
         "fr" : {
@@ -2135,6 +2815,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarrage…"
+          }
+        }
+      }
+    },
+    "States of a folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "États d’un dossier"
+          }
+        }
+      }
+    },
+    "Still stuck?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toujours bloqué ?"
           }
         }
       }
@@ -2209,6 +2909,16 @@
         }
       }
     },
+    "Stop it in the terminal where you started it, then click **Try Again**." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêtez-le dans le terminal où vous l’avez lancé, puis cliquez sur **Réessayer**."
+          }
+        }
+      }
+    },
     "Stop the servers" : {
       "localizations" : {
         "fr" : {
@@ -2239,6 +2949,16 @@
         }
       }
     },
+    "The Claude desktop app already offers this folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app Claude pour Mac propose déjà ce dossier"
+          }
+        }
+      }
+    },
     "The Claude desktop app already offers this folder to your phone. In its settings, under Code, set Remote Control to “Only continue existing sessions”." : {
       "localizations" : {
         "fr" : {
@@ -2249,12 +2969,32 @@
         }
       }
     },
+    "The Mac stays awake, as when it's plugged in." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Mac reste éveillé, comme sur secteur."
+          }
+        }
+      }
+    },
     "The claude command isn't where Settings says. Choose it again, or let Claude Nod find it." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "La commande claude n’est plus à l’emplacement indiqué dans les réglages. Choisissez-la de nouveau, ou laissez Claude Nod la trouver."
+          }
+        }
+      }
+    },
+    "The claude command wasn't found" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande claude est introuvable"
           }
         }
       }
@@ -2309,6 +3049,26 @@
         }
       }
     },
+    "The end of its address on GitHub: owner/name for github.com/owner/name." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fin de son adresse sur GitHub : owner/name pour github.com/owner/name."
+          }
+        }
+      }
+    },
+    "The folder keeps one session, and your phone can't add others." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier garde une seule session, et votre téléphone ne peut pas en ajouter."
+          }
+        }
+      }
+    },
     "The link appears once the folder is connected." : {
       "localizations" : {
         "fr" : {
@@ -2325,6 +3085,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La commande nod n’a pas pu être modifiée dans ~/.local/bin."
+          }
+        }
+      }
+    },
+    "The ones you opened in a terminal or another app. Claude Nod shows them but can't end them: to do that, type `/exit` where you opened them. The total at the top of the panel doesn't count them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celles que vous avez ouvertes dans un terminal ou une autre app. Claude Nod les montre mais ne peut pas les terminer : pour cela, tapez `/exit` là où vous les avez ouvertes. Le total en haut du panneau ne les compte pas."
+          }
+        }
+      }
+    },
+    "The panel can list the Claude Code sessions of another computer, such as a server you reach with SSH. You can see them, not end them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le panneau peut lister les sessions Claude Code d’un autre ordinateur, comme un serveur auquel vous accédez par SSH. Vous pouvez les voir, pas les terminer."
+          }
+        }
+      }
+    },
+    "The panel says what is wrong, with a button to fix it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le panneau dit ce qui ne va pas, avec un bouton pour le corriger."
+          }
+        }
+      }
+    },
+    "The server can't be reached" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur est injoignable"
           }
         }
       }
@@ -2349,12 +3149,32 @@
         }
       }
     },
+    "The server refused the connection" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a refusé la connexion"
+          }
+        }
+      }
+    },
     "The server refused the connection. If your SSH key has a passphrase, load it with ssh-add, then check again." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le serveur a refusé la connexion. Si votre clé SSH a une phrase secrète, chargez-la avec ssh-add, puis vérifiez de nouveau."
+          }
+        }
+      }
+    },
+    "The server stopped several times in a row" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur s’est arrêté plusieurs fois de suite"
           }
         }
       }
@@ -2375,6 +3195,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le serveur s’est arrêté plusieurs fois de suite. Le log dit peut-être pourquoi."
+          }
+        }
+      }
+    },
+    "The servers run until the Mac sleeps, and go on when it wakes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les serveurs tournent jusqu’à la mise en veille, et reprennent au réveil."
+          }
+        }
+      }
+    },
+    "The simplest choice. Two sessions can edit the same file, so give them separate tasks." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le choix le plus simple. Deux sessions peuvent modifier le même fichier : donnez-leur des tâches séparées."
           }
         }
       }
@@ -2459,6 +3299,56 @@
         }
       }
     },
+    "Turn off the MCP servers a folder doesn't need" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver les serveurs MCP inutiles à un dossier"
+          }
+        }
+      }
+    },
+    "Type `/config` and turn on “Push when actions required”." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapez `/config` et activez « Push when actions required »."
+          }
+        }
+      }
+    },
+    "Type `/mcp`, choose a server, then **Disable**. It stays available in your other projects." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapez `/mcp`, choisissez un serveur, puis **Disable**. Il reste disponible dans vos autres projets."
+          }
+        }
+      }
+    },
+    "Under the name of a session" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous le nom d’une session"
+          }
+        }
+      }
+    },
+    "Understand the Panel" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprendre le panneau"
+          }
+        }
+      }
+    },
     "Undo" : {
       "localizations" : {
         "fr" : {
@@ -2475,6 +3365,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Injoignable"
+          }
+        }
+      }
+    },
+    "Use Less Memory" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser moins de mémoire"
+          }
+        }
+      }
+    },
+    "Uses the least power. Sessions come back if you plug in within about 4 hours." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le choix le plus économe. Les sessions reviennent si vous rebranchez le Mac dans les 4 heures environ."
           }
         }
       }
@@ -2519,12 +3429,42 @@
         }
       }
     },
+    "Waits for a message from your phone. The session starts with the first one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attend un message de votre téléphone. La session démarre avec le premier."
+          }
+        }
+      }
+    },
     "Welcome to Claude Nod" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bienvenue dans Claude Nod"
+          }
+        }
+      }
+    },
+    "What is it for?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À quoi ça sert ?"
+          }
+        }
+      }
+    },
+    "What to enter" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que saisir"
           }
         }
       }
@@ -2559,6 +3499,16 @@
         }
       }
     },
+    "Where the version is in the JSON answer. For the example below, enter build.version." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’endroit où se trouve la version dans la réponse JSON. Pour l’exemple ci-dessous, saisissez build.version."
+          }
+        }
+      }
+    },
     "Where the version is in the JSON answer. Use dots to go deeper, as in build.version." : {
       "localizations" : {
         "fr" : {
@@ -2569,12 +3519,42 @@
         }
       }
     },
+    "Why does a session use so much?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourquoi une session en utilise autant ?"
+          }
+        }
+      }
+    },
     "Window" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenêtre"
+          }
+        }
+      }
+    },
+    "With the lid closed, the Mac sleeps anyway, unless it's connected to power and an external display." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capot fermé, le Mac dort quand même, sauf s’il est branché au secteur et à un écran externe."
+          }
+        }
+      }
+    },
+    "Work from your phone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travailler depuis votre téléphone"
           }
         }
       }
@@ -2619,12 +3599,62 @@
         }
       }
     },
+    "You are away from your Mac and need a project that isn't running. In an open session, ask Claude to start it with the `nod` command." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes loin de votre Mac et il vous faut un projet qui n’est pas démarré. Dans une session ouverte, demandez à Claude de le démarrer avec la commande `nod`."
+          }
+        }
+      }
+    },
+    "You chose to stop the servers on battery. They start again when you plug in." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez choisi d’arrêter les serveurs sur batterie. Ils redémarrent quand vous rebranchez le Mac."
+          }
+        }
+      }
+    },
+    "Your folders can keep running after you quit Claude Nod. But if one stops by itself, it only starts again once you open the app." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos dossiers peuvent rester actifs après avoir quitté Claude Nod. Mais si l’un d’eux s’arrête tout seul, il ne redémarre que lorsque vous rouvrez l’app."
+          }
+        }
+      }
+    },
+    "Your key isn't loaded, or the server doesn't know it. Do step 2 again, then click **Check Now**." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre clé n’est pas chargée, ou le serveur ne la connaît pas. Refaites l’étape 2, puis cliquez sur **Vérifier maintenant**."
+          }
+        }
+      }
+    },
     "Your organization doesn't allow Remote Control. Ask an owner to turn it on." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre organisation n’autorise pas Remote Control. Demandez à un responsable de l’activer."
+          }
+        }
+      }
+    },
+    "Your phone and this Mac must use the same Claude account." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre téléphone et ce Mac doivent utiliser le même compte Claude."
           }
         }
       }

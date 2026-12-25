@@ -41,12 +41,9 @@ private struct SessionRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(name)
                     .lineLimit(1)
-                TimelineView(.everyMinute) { context in
-                    Text(detail(at: context.date))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
+                SessionDetail(
+                    folder: item.folder.name, startedAt: item.session.startedAt, memory: item.session.memory
+                )
                 .help(
                     "Memory of this session and everything it started: its own copy of your MCP servers, and the commands Claude runs."
                 )
@@ -71,11 +68,6 @@ private struct SessionRow: View {
     }
 
     private var name: String { item.session.name ?? String(localized: "New session") }
-
-    private func detail(at date: Date) -> String {
-        let duration = Format.duration(date.timeIntervalSince(item.session.startedAt))
-        return [item.folder.name, duration, Format.memory(item.session.memory)].joined(separator: " · ")
-    }
 
     private func end() { isEnding = model.end(item.session, in: item.folder) }
 }

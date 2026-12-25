@@ -11,6 +11,11 @@ enum MainMenu {
         let window = submenu(title: String(localized: "Window"), items: windowItems(target: target))
         menu.addItem(window)
         NSApp.windowsMenu = window.submenu
+        let help = submenu(
+            title: String(localized: "Help"),
+            items: [item(String(localized: "Claude Nod Help"), #selector(AppDelegate.showHelp), "?", target)])
+        menu.addItem(help)
+        NSApp.helpMenu = help.submenu
         return menu
     }
 

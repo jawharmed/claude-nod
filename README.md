@@ -11,7 +11,7 @@ Claude Nod is a native menu bar app for people who use [Claude Code](https://cod
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.png">
-    <img src="docs/images/panel.png" width="386" alt="The Claude Nod panel: Remote Control is on, with three folders, three sessions and their memory.">
+    <img src="docs/images/panel.png" width="406" alt="The Claude Nod panel: Remote Control is on, with three folders, three sessions and their memory.">
   </picture>
 </p>
 
@@ -48,6 +48,7 @@ Then turn on [Require trusted devices](https://code.claude.com/docs/en/remote-co
 - **[Dashboard](docs/en/dashboard.md)** with activity, sessions and memory. The history stays on your Mac.
 - **[Sleep and battery](docs/en/sleep-and-battery.md)** options to keep the Mac awake, or to stop servers on battery.
 - **[Monitored service](docs/en/monitored-service.md)**: see whether a web service of yours answers and is up to date. Optional.
+- **Built-in help**: what each part of the panel means, and each option set up step by step.
 - **English and French**, light and dark, VoiceOver and keyboard.
 
 ## Memory and processor

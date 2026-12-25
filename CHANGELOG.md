@@ -20,6 +20,7 @@ First release.
 - Session list with duration and memory, QR code, dashboard, and private logs with rotation.
 - Options to keep the Mac awake and to choose what happens on battery.
 - Optional monitored service, compared with its latest GitHub release.
+- Built-in help that explains the panel and sets up each option step by step.
 - English and French interface and documentation.
 
 [Unreleased]: https://github.com/jawharmed/claude-nod/compare/v1.0.0...main
