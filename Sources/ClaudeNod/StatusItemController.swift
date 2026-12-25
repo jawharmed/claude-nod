@@ -9,6 +9,9 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private var popover: NSPopover?
     private var nod: Task<Void, Never>?
+    private var lastClosing = Date.distantPast
+    /// A click on the icon closes the panel first, then reaches the icon.
+    private static let sameClick: TimeInterval = 0.3
 
     init(model: AppModel) {
         self.model = model
@@ -65,7 +68,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     // MARK: - Panel
 
     @objc private func togglePanel() {
-        if let popover { popover.close() } else { showPanel() }
+        if let popover {
+            popover.close()
+        } else if Date.now.timeIntervalSince(lastClosing) > Self.sameClick {
+            showPanel()
+        }
     }
 
     func showPanel() {
@@ -84,9 +91,21 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         popover.contentViewController?.view.window?.makeKey()
     }
 
+    func popoverWillClose(_ notification: Notification) {
+        lastClosing = .now
+    }
+
     /// Dropping the popover frees its views until the next click.
     func popoverDidClose(_ notification: Notification) {
         popover?.contentViewController = nil
         popover = nil
+        Task { giveFocusBack() }
+    }
+
+    /// Without this, typing would go nowhere until the next click.
+    private func giveFocusBack() {
+        let hasWindow = NSApp.windows.contains { $0.isVisible && $0.canBecomeKey }
+        guard NSApp.isActive, popover == nil, NSApp.modalWindow == nil, !hasWindow else { return }
+        NSApp.hide(nil)
     }
 }

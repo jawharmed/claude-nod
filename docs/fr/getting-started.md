@@ -15,7 +15,7 @@ Claude Nod ne répond jamais à cette question à votre place.
 
 ## Protéger votre compte
 
-Toute personne qui peut utiliser votre compte Claude peut agir sur ce Mac par Remote Control. Dans votre compte Claude, activez [Require trusted devices](https://code.claude.com/docs/fr/remote-control).
+Toute personne qui peut utiliser votre compte Claude peut agir sur ce Mac par Remote Control. Dans votre compte Claude, activez [Require trusted devices](https://code.claude.com/docs/fr/remote-control#appareils-de-confiance).
 
 ## L'icône de la barre des menus
 

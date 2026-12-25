@@ -7,6 +7,7 @@ struct GeneralSettings: View {
     @Environment(AppModel.self) private var model
     @State private var opensAtLogin = SMAppService.mainApp.status == .enabled
     @State private var detectedPath: String?
+    @State private var isSearching = true
 
     var body: some View {
         Section {
@@ -18,7 +19,7 @@ struct GeneralSettings: View {
         }
         Section("Claude Code") {
             LabeledContent("Location") {
-                Text(model.manager.config.claudePath ?? detectedPath ?? String(localized: "Not found"))
+                Text(model.manager.config.claudePath ?? detectedPath ?? missingPath)
                     .textSelection(.enabled)
             }
             HStack {
@@ -28,7 +29,10 @@ struct GeneralSettings: View {
                 }
             }
         }
-        .task { detectedPath = await ClaudeProvider().path(customPath: nil) }
+        .task {
+            detectedPath = await ClaudeProvider().path(customPath: nil)
+            isSearching = false
+        }
         Section("Sessions") {
             Toggle(isOn: model.setting(\.startsSessionsOnDemand)) {
                 Text("Start sessions on demand")
@@ -43,6 +47,10 @@ struct GeneralSettings: View {
         }
     }
 
+    private var missingPath: String {
+        isSearching ? String(localized: "Searching…") : String(localized: "Not found")
+    }
+
     private var asksBeforeStopping: Binding<Bool> {
         let skips = model.setting(\.skipsIdleStopConfirmation)
         return Binding(get: { !skips.wrappedValue }, set: { skips.wrappedValue = !$0 })
@@ -53,17 +61,22 @@ struct GeneralSettings: View {
         guard opensAtLogin != (service.status == .enabled) else { return }
         do {
             if opensAtLogin { try service.register() } else { try service.unregister() }
-        } catch {
+        } catch  where service.status != .requiresApproval {
             Confirmation.showError(
                 String(localized: "Open at login couldn't be changed."), detail: error.localizedDescription)
+        } catch {}  // Explained below.
+        if opensAtLogin, service.status == .requiresApproval {
+            Confirmation.allowInSystemSettings()
+            SMAppService.openSystemSettingsLoginItems()
         }
         opensAtLogin = service.status == .enabled
-        if service.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
     }
 
     private func choosePath() {
         let panel = NSOpenPanel()
         panel.showsHiddenFiles = true
+        // The usual command is a link to the current version. Its target goes away with the next update.
+        panel.resolvesAliases = false
         panel.message = String(localized: "Choose the claude command.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         model.manager.updateConfig { $0.claudePath = url.path }

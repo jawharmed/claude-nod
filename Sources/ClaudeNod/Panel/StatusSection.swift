@@ -7,7 +7,7 @@ struct StatusSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if model.manager.config.service.isEnabled {
-                ServiceRow(name: model.manager.config.service.name, monitor: model.service)
+                ServiceRow(config: model.manager.config.service, monitor: model.service)
             }
             Toggle("Keep this Mac awake", isOn: preventsSleep)
                 .help("Works while a folder is running. Closing the lid still puts the Mac to sleep.")
@@ -21,26 +21,28 @@ struct StatusSection: View {
 }
 
 private struct ServiceRow: View {
-    let name: String
+    let config: MonitoredServiceConfig
     let monitor: ServiceMonitor
 
     var body: some View {
         HStack {
-            Text(name.isEmpty ? String(localized: "Monitored service") : name)
+            Text(config.name.isEmpty ? String(localized: "Monitored service") : config.name)
             Spacer()
             Text(status)
                 .foregroundStyle(isProblem ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
             Button("Check Now", systemImage: "arrow.clockwise", action: check)
                 .labelStyle(.iconOnly)
                 .buttonStyle(.borderless)
-                .disabled(monitor.isChecking)
+                .disabled(monitor.isChecking || !hasAddress)
                 .help("Check Now")
         }
     }
 
-    private var isProblem: Bool { monitor.status?.isReachable == false }
+    private var hasAddress: Bool { ServiceChecker.serviceURL(config.url) != nil }
+    private var isProblem: Bool { !hasAddress || monitor.status?.isReachable == false }
 
     private var status: String {
+        guard hasAddress else { return String(localized: "No valid address") }
         guard let status = monitor.status else { return String(localized: "Checking…") }
         guard status.isReachable else { return String(localized: "Unreachable") }
         switch status.freshness {

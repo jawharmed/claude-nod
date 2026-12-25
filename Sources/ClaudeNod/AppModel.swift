@@ -20,8 +20,9 @@ final class AppModel {
     @ObservationIgnored private let notifier = Notifier()
     @ObservationIgnored private var system: SystemMonitor?
     @ObservationIgnored private var heartbeat: Timer?
-    /// Only the last terminal opened counts.
-    @ObservationIgnored var terminalWait: Task<Void, Never>?
+    /// Questions the user is answering in a terminal.
+    var openQuestions: [TerminalQuestion: Task<Void, Never>] = [:]
+    private(set) var isRestarting = false
     @ObservationIgnored private var controlServer: ControlServer?
 
     /// Often enough for the memory chart, rare enough to cost nothing.
@@ -157,19 +158,31 @@ final class AppModel {
     }
 
     func restart(_ folder: FolderConfig) {
-        Task {
-            await manager.refreshAll()
-            guard confirmsRestart(of: manager.state(of: folder.id).sessions) else { return }
-            await manager.restart(folder.id)
-        }
+        restart([folder.id]) { await self.manager.restart(folder.id) }
     }
 
     func restartAll() {
+        restart(manager.config.folders.map(\.id)) { await self.manager.restartAll() }
+    }
+
+    private func restart(_ folders: [FolderConfig.ID], _ action: @escaping () async -> Void) {
+        guard !isRestarting else { return }
+        isRestarting = true
         Task {
+            defer { isRestarting = false }
             await manager.refreshAll()
-            guard confirmsRestart(of: manager.states.values.flatMap(\.sessions)) else { return }
-            await manager.restartAll()
+            if confirmsRestart(of: folders.flatMap { manager.state(of: $0).sessions }) { await action() }
         }
+    }
+
+    /// Returns whether the session ends.
+    func end(_ session: Session, in folder: FolderConfig) -> Bool {
+        if session.isIdle == false {
+            closePanel()
+            guard Confirmation.endBusySession() else { return false }
+        }
+        manager.endSession(session, in: folder.id)
+        return true
     }
 
     /// Idle sessions come back by themselves, so only unfinished work deserves a question.
@@ -181,7 +194,8 @@ final class AppModel {
 
     private func closePanelIfConfirming(sessions: [Session], _ action: @escaping () async -> Void) {
         let isBusy = sessions.contains { $0.isIdle == false }
-        if !sessions.isEmpty, isBusy || !manager.config.skipsIdleStopConfirmation {
+        let isUnknown = sessions.contains { $0.isIdle == nil }
+        if !sessions.isEmpty, isBusy || isUnknown || !manager.config.skipsIdleStopConfirmation {
             closePanel()
             let answer = Confirmation.stop(sessions: sessions.count, isBusy: isBusy)
             if answer.dontAskAgain { manager.updateConfig { $0.skipsIdleStopConfirmation = true } }
@@ -195,6 +209,7 @@ final class AppModel {
             stop(folder)
         } else {
             guard confirmsManyFolders() else { return }
+            openQuestions.removeValue(forKey: .approval(folder.id))?.cancel()
             Task { await manager.start(folder.id) }
         }
     }
@@ -203,7 +218,8 @@ final class AppModel {
         let count = manager.engagedFolders.count + 1
         guard count > AppConfig.manyFoldersThreshold else { return true }
         closePanel()
-        let perFolder = manager.totalMemory / UInt64(max(1, manager.runningFolders.count))
+        let running = UInt64(manager.runningFolders.count)
+        let perFolder = running > 0 ? manager.totalMemory / running : nil
         return Confirmation.startMany(count: count, memoryPerFolder: perFolder)
     }
 

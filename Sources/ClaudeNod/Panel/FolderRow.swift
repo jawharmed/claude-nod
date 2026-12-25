@@ -39,7 +39,13 @@ struct FolderRow: View {
     private var isOn: Bool { state.phase.isEngaged }
 
     private var status: String {
-        state.phase.label ?? String(localized: "\(state.sessions.count) sessions")
+        if state.phase == .waitingForNetwork, model.manager.isOnline {
+            return String(localized: "Can't reach Claude, retrying")
+        }
+        if state.phase == .running, state.sessions.isEmpty {
+            return String(localized: "Ready", comment: "State of a folder that waits for a message")
+        }
+        return state.phase.label ?? String(localized: "\(state.sessions.count) sessions")
     }
 
     private func toggle() { model.toggle(folder) }
@@ -76,16 +82,37 @@ private struct ProblemView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(problem.explanation)
+            Text(explanation)
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Button(problem.action.title) { model.perform(problem.action, for: folder) }
-                Button("Show Log") { model.showLog(of: folder) }
+            if model.isWaitingForTerminal(problem, in: folder) {
+                Label("Waiting for your answer in the terminal…", systemImage: "terminal")
+                    .font(.callout)
+            } else {
+                HStack {
+                    Button(action.title) { model.perform(action, for: folder) }
+                    if action.needsAnotherTry {
+                        Button("Try Again") { model.perform(.tryAgain, for: folder) }
+                    } else {
+                        Button("Show Log") { model.showLog(of: folder) }
+                    }
+                }
+                .controlSize(.small)
             }
-            .controlSize(.small)
         }
         .padding(.leading, 20)
+    }
+
+    /// The place chosen in Settings is wrong, so installing Claude Code again wouldn't help.
+    private var isMisplaced: Bool { problem == .claudeNotFound && model.manager.config.claudePath != nil }
+    private var action: ProblemAction { isMisplaced ? .openSettings : problem.action }
+
+    private var explanation: String {
+        guard isMisplaced else { return problem.explanation }
+        return String(
+            localized: """
+                The claude command isn't where Settings says. Choose it again, or let Claude Nod find it.
+                """)
     }
 }

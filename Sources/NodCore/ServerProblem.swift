@@ -18,6 +18,8 @@ public enum ServerProblem: Error, Equatable, Sendable {
     case servedByClaudeApp
     case blockedByOrganization
     case unsupportedConfiguration(String)
+    /// Claude Code uses Amazon Bedrock, Google Vertex AI or similar.
+    case thirdPartyProvider
     case repeatedFailures(lastMessage: String?)
     /// Claude can't be reached, even if the Mac is on a network.
     case noConnection

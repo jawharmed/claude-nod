@@ -33,7 +33,7 @@ La page [Installation](docs/fr/installation.md) détaille chaque étape, la vér
 2. Si Claude Code demande si vous faites confiance à ce dossier, cliquez sur **Approuver dans le terminal…** et répondez. Cela arrive une fois par dossier.
 3. Sur votre téléphone, ouvrez l'app Claude, puis **Code**. Votre session y est. Vous pouvez aussi scanner le QR code du panneau.
 
-Activez ensuite [Require trusted devices](https://code.claude.com/docs/fr/remote-control) dans votre compte Claude : toute personne qui peut utiliser votre compte peut agir sur votre Mac.
+Activez ensuite [Require trusted devices](https://code.claude.com/docs/fr/remote-control#appareils-de-confiance) dans votre compte Claude : toute personne qui peut utiliser votre compte peut agir sur votre Mac.
 
 ## Fonctions
 

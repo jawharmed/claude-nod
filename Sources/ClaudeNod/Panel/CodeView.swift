@@ -24,11 +24,13 @@ struct CodeView: View {
             }
             if let folder = selected, let link = model.manager.state(of: folder.id).link {
                 CodeImage(link: link)
-                Text("Scan with your iPhone to open \(folder.name) in Claude.")
+                Text("Scan with your phone to open \(folder.name) in Claude.")
                     .multilineTextAlignment(.center)
                 Link("Open on this Mac", destination: link)
             } else {
-                ContentUnavailableView("No link yet", systemImage: "qrcode", description: Text("Start a folder first."))
+                ContentUnavailableView(
+                    "No link yet", systemImage: "qrcode",
+                    description: Text("The link appears once the folder is connected."))
             }
         }
         .padding()

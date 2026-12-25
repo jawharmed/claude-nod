@@ -49,7 +49,7 @@ private struct FolderEditor: View {
             Text("Claude asks before acting")
             Text(folder.permissionMode.explanation)
         }
-        Picker("New sessions work in", selection: $folder.spawnMode) {
+        Picker("New sessions", selection: $folder.spawnMode) {
             ForEach(SpawnMode.allCases, id: \.self) { Text($0.title).tag($0) }
         }
         if folder.spawnMode != .singleSession {
@@ -96,9 +96,9 @@ extension PermissionMode {
 extension SpawnMode {
     var title: LocalizedStringKey {
         switch self {
-        case .sameDirectory: "The same folder"
-        case .worktree: "Their own git worktree"
-        case .singleSession: "One session only"
+        case .sameDirectory: "Work in the same folder"
+        case .worktree: "Get their own git worktree"
+        case .singleSession: "Not allowed (one session only)"
         }
     }
 }

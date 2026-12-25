@@ -3,12 +3,16 @@ import NodCore
 
 /// The one thing to do about a problem.
 enum ProblemAction {
-    case installClaude, updateClaude, signIn, approveInTerminal, removeFolder, tryAgain, showHelp
+    case installClaude, updateClaude, openSettings, signIn, approveInTerminal, removeFolder, tryAgain, showHelp
+
+    /// The fix happens elsewhere, so the app can't know when it's done.
+    var needsAnotherTry: Bool { [.installClaude, .updateClaude, .openSettings, .showHelp].contains(self) }
 
     var title: String {
         switch self {
         case .installClaude: String(localized: "How to Install")
         case .updateClaude: String(localized: "How to Update")
+        case .openSettings: String(localized: "Open Settings…")
         case .signIn: String(localized: "Sign In…")
         case .approveInTerminal: String(localized: "Approve in Terminal…")
         case .removeFolder: String(localized: "Remove")
@@ -60,6 +64,11 @@ extension ServerProblem {
                     """)
         case .blockedByOrganization:
             String(localized: "Your organization doesn't allow Remote Control. Ask an owner to turn it on.")
+        case .thirdPartyProvider:
+            String(
+                localized: """
+                    Claude Code uses a third-party provider. Remote Control only works with a claude.ai account.
+                    """)
         case .unsupportedConfiguration(let detail):
             String(localized: "This Claude Code setup can't use Remote Control: \(detail)")
         case .repeatedFailures(let message?):
@@ -81,7 +90,7 @@ extension ServerProblem {
         case .folderNotTrusted, .confirmationNeeded: .approveInTerminal
         case .folderMissing, .homeFolderNotSupported: .removeFolder
         case .claudeTooSlow, .alreadyRunning, .servedByClaudeApp, .repeatedFailures, .noConnection, .other: .tryAgain
-        case .wrongCredential, .blockedByOrganization, .unsupportedConfiguration: .showHelp
+        case .wrongCredential, .blockedByOrganization, .thirdPartyProvider, .unsupportedConfiguration: .showHelp
         }
     }
 }
@@ -94,6 +103,19 @@ enum Links {
     static let documentation = URL(string: "https://github.com/jawharmed/claude-nod/tree/main/docs")!
 }
 
+/// Something to answer in a terminal.
+enum TerminalQuestion: Hashable {
+    case approval(FolderConfig.ID)
+    case signIn
+
+    var directoryName: String {
+        switch self {
+        case .approval(let id): id.uuidString.lowercased()
+        case .signIn: "sign-in"
+        }
+    }
+}
+
 extension AppModel {
     func perform(_ action: ProblemAction, for folder: FolderConfig) {
         switch action {
@@ -101,9 +123,14 @@ extension AppModel {
         case .showHelp: open(Links.remoteControlHelp)
         case .removeFolder: Task { await manager.removeFolder(folder.id) }
         case .tryAgain: Task { await manager.start(folder.id) }
-        case .signIn: openTerminal(for: folder) { try $0.signIn() }
-        case .approveInTerminal: openTerminal(for: folder) { try $0.approve(folder) }
+        case .openSettings: windows.show(.settings)
+        case .signIn: ask(.signIn) { try $0.signIn() }
+        case .approveInTerminal: ask(.approval(folder.id)) { try $0.approve(folder) }
         }
+    }
+
+    func isWaitingForTerminal(_ problem: ServerProblem, in folder: FolderConfig) -> Bool {
+        openQuestions[problem == .notSignedIn ? .signIn : .approval(folder.id)] != nil
     }
 
     private func open(_ url: URL) {
@@ -111,27 +138,41 @@ extension AppModel {
         NSWorkspace.shared.open(url)
     }
 
-    /// Tries the folder again once the user is done, so there is nothing left to click.
-    private func openTerminal(for folder: FolderConfig, _ body: @escaping (TerminalApproval) throws -> Void) {
+    /// Tries again once the user is done, so there is nothing left to click.
+    private func ask(_ question: TerminalQuestion, _ body: @escaping (TerminalApproval) throws -> Void) {
         closePanel()
-        Task {
-            guard let path = await ClaudeProvider().path(customPath: manager.config.claudePath) else {
-                open(Links.installClaude)
-                return
-            }
-            do {
-                let terminal = TerminalApproval(claudePath: path, paths: paths)
-                try body(terminal)
-                terminalWait?.cancel()
-                terminalWait = Task {
-                    await terminal.waitUntilFinished()
-                    guard !Task.isCancelled else { return }
-                    await manager.start(folder.id)
-                }
-            } catch {
-                Confirmation.showError(
-                    String(localized: "The terminal couldn't be opened."), detail: error.localizedDescription)
-            }
+        openQuestions[question]?.cancel()
+        openQuestions[question] = Task {
+            await answer(question, body)
+            if !Task.isCancelled { openQuestions[question] = nil }
+        }
+    }
+
+    private func answer(_ question: TerminalQuestion, _ body: (TerminalApproval) throws -> Void) async {
+        guard let path = await ClaudeProvider().path(customPath: manager.config.claudePath) else {
+            open(Links.installClaude)
+            return
+        }
+        let directory = paths.support.appending(path: "Approval/\(question.directoryName)", directoryHint: .isDirectory)
+        let terminal = TerminalApproval(claudePath: path, directory: directory)
+        do {
+            try body(terminal)
+        } catch {
+            Confirmation.showError(
+                String(localized: "The terminal couldn't be opened."), detail: error.localizedDescription)
+            return
+        }
+        await terminal.waitUntilFinished()
+        guard !Task.isCancelled else { return }
+        for id in foldersWaiting(for: question) { Task { await manager.start(id) } }
+    }
+
+    /// One sign-in unblocks every folder.
+    private func foldersWaiting(for question: TerminalQuestion) -> [FolderConfig.ID] {
+        switch question {
+        case .approval(let id): [id]
+        case .signIn:
+            manager.config.folders.map(\.id).filter { manager.state(of: $0).phase == .failed(.notSignedIn) }
         }
     }
 }

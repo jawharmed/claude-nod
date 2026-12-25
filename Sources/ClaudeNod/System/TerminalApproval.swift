@@ -26,9 +26,9 @@ struct TerminalApproval {
         """
 
     let claudePath: String
-    let paths: AppPaths
+    /// One per question, so two terminals can be open at once.
+    let directory: URL
 
-    private var directory: URL { paths.support.appending(path: "Approval", directoryHint: .isDirectory) }
     private var finished: URL { directory.appending(path: "finished") }
 
     /// Returns once the terminal is done, whatever the answer was.
@@ -45,6 +45,8 @@ struct TerminalApproval {
         }
         for await _ in changes where FileManager.default.fileExists(atPath: finished.path) { break }
         source.cancel()
+        // After a cancellation, the terminal may still be reading its files.
+        if !Task.isCancelled { try? FileManager.default.removeItem(at: directory) }
     }
 
     func approve(_ folder: FolderConfig) throws {

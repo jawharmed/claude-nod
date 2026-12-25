@@ -10,6 +10,7 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
 
     private unowned let model: AppModel
     private var windows: [Kind: NSWindow] = [:]
+    private var afterClosing: (() -> Void)?
 
     init(model: AppModel) {
         self.model = model
@@ -25,7 +26,9 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
         window.makeKeyAndOrderFront(nil)
     }
 
-    func close(_ kind: Kind) {
+    /// Calls `completion` once the Dock icon is gone: that step takes the focus away and would close the panel.
+    func close(_ kind: Kind, completion: (() -> Void)? = nil) {
+        afterClosing = completion
         windows[kind]?.close()
     }
 
@@ -80,6 +83,9 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
         Task {
             window.contentViewController = nil
             if windows.isEmpty { NSApp.setActivationPolicy(.accessory) }
+            let completion = afterClosing
+            afterClosing = nil
+            completion?()
         }
     }
 }

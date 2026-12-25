@@ -21,7 +21,7 @@ Open **Settings** > **Folders**. Changes apply the next time the folder starts.
 | Setting | What it does |
 | --- | --- |
 | Claude asks before acting | The permission mode of new sessions |
-| New sessions work in | The folder itself, a separate git worktree each, or a single session |
+| New sessions | They work in the same folder, get their own git worktree, or aren't allowed (one session only) |
 | Sessions at most | From 1 to 32 at the same time |
 | Session name prefix | Start of the names on your phone. Default: the folder name |
 
