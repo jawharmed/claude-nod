@@ -17,6 +17,14 @@ struct PanelView: View {
                     Divider()
                     SessionSection(sessions: sessions)
                 }
+                if !model.manager.otherSessions.isEmpty {
+                    Divider()
+                    OtherSessionsSection(sessions: model.manager.otherSessions)
+                }
+                if model.manager.config.remote.isEnabled, model.manager.config.remote.hasValidHost {
+                    Divider()
+                    RemoteSessionsSection()
+                }
                 Divider()
                 StatusSection()
                 Divider()
@@ -35,8 +43,13 @@ struct PanelView: View {
 
     /// Only while the panel is open: closing it cancels this task.
     private func keepFresh() async {
+        var canAskClaude = true
         while !Task.isCancelled {
-            await model.manager.refreshAll()
+            if canAskClaude {
+                canAskClaude = await model.manager.refreshPanel()
+            } else {
+                await model.manager.refreshAll()  // Looking for `claude` again each time would be slow.
+            }
             try? await Task.sleep(for: .seconds(5))
         }
     }

@@ -29,6 +29,6 @@ If your version was never published on GitHub, Claude Nod compares the numbers. 
 
 ## Network use
 
-Claude Nod checks every 3, 6, 12 or 24 hours, and when you click the round arrow. It contacts the address you entered and `api.github.com`, without an account or a cookie. These are its only network requests.
+Claude Nod checks every 3, 6, 12 or 24 hours, and when you click the round arrow. It contacts the address you entered and `api.github.com`, without an account or a cookie.
 
 If the service is on your local network, macOS asks for permission the first time.

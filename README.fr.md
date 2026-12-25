@@ -44,6 +44,7 @@ Activez ensuite [Require trusted devices](https://code.claude.com/docs/fr/remote
 - **Ouvrir un autre projet depuis le téléphone** avec la [commande `nod`](docs/fr/nod-command.md), facultative et limitée aux dossiers que vous autorisez.
 - **Des sessions à la demande.** Un dossier en attente utilise environ 25 Mo. Sa session démarre quand vous lui écrivez.
 - **Les sessions en un coup d'œil** : projet, durée, mémoire, et un bouton pour terminer chacune.
+- **Vos autres sessions aussi** : celles ouvertes dans un terminal et, si vous le voulez, [celles d'un serveur](docs/fr/other-sessions.md), par SSH. En lecture seule.
 - **[Tableau de bord](docs/fr/dashboard.md)** avec l'activité, les sessions et la mémoire. L'historique reste sur votre Mac.
 - Options de **[veille et batterie](docs/fr/sleep-and-battery.md)** pour garder le Mac éveillé, ou arrêter les serveurs sur batterie.
 - **[Service surveillé](docs/fr/monitored-service.md)** : voyez si un de vos services web répond et s'il est à jour. Facultatif.
@@ -68,7 +69,7 @@ Un dossier qui attend un message n'a besoin que de son serveur. La session déma
 
 - Claude demande avant d'agir : la validation manuelle est le mode par défaut, et `bypassPermissions` n'est pas proposé.
 - Claude Nod n'approuve jamais un dossier à votre place et ne modifie jamais les fichiers de Claude Code.
-- Il n'a pas de télémétrie et ne stocke ni mot de passe ni clé. Ses seules requêtes réseau concernent le service surveillé, si vous l'activez.
+- Il n'a pas de télémétrie et ne stocke ni mot de passe ni clé. Il n'utilise le réseau que pour le service surveillé et les sessions d'un serveur, si vous les activez.
 
 Lisez [Confidentialité et sécurité](docs/fr/privacy-and-security.md) et [SECURITY.md](SECURITY.md) (en anglais).
 
@@ -89,6 +90,7 @@ Lisez [Confidentialité et sécurité](docs/fr/privacy-and-security.md) et [SECU
 - [Veille et batterie](docs/fr/sleep-and-battery.md)
 - [Tableau de bord](docs/fr/dashboard.md)
 - [Service surveillé](docs/fr/monitored-service.md)
+- [Autres sessions](docs/fr/other-sessions.md)
 - [Dépannage](docs/fr/troubleshooting.md)
 - [Architecture](docs/fr/architecture.md)
 - [Confidentialité et sécurité](docs/fr/privacy-and-security.md)

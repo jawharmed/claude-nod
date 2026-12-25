@@ -69,6 +69,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
     public var startsSessionsOnDemand = true
     public var command = CommandConfig()
     public var service = MonitoredServiceConfig()
+    public var remote = RemoteHostConfig()
 
     public init() {}
 
@@ -85,6 +86,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
         startsSessionsOnDemand = try values.decodeIfPresent(Bool.self, forKey: .startsSessionsOnDemand) ?? true
         command = (try? values.decode(CommandConfig.self, forKey: .command)) ?? CommandConfig()
         service = (try? values.decode(MonitoredServiceConfig.self, forKey: .service)) ?? MonitoredServiceConfig()
+        remote = (try? values.decode(RemoteHostConfig.self, forKey: .remote)) ?? RemoteHostConfig()
     }
 }
 

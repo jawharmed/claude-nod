@@ -10,6 +10,7 @@ final class AppModel {
     let manager: ServerManager
     let history: HistoryStore
     let service = ServiceMonitor()
+    let remote = RemoteSessions()
     @ObservationIgnored private(set) lazy var windows = WindowPresenter(model: self)
     /// Set by the status item.
     @ObservationIgnored var closePanel: () -> Void = {}
@@ -58,6 +59,7 @@ final class AppModel {
         observeServers()
         updateControlServer()
         service.configure(manager.config.service)
+        remote.configure(manager.config.remote)
         Task {
             await manager.setPausedOnBattery(powerPlan.pausesServers)
             await manager.resume()
@@ -82,6 +84,7 @@ final class AppModel {
         }
         updateControlServer()
         service.configure(config.service)
+        remote.configure(config.remote)
         applyPowerPlan()
     }
 

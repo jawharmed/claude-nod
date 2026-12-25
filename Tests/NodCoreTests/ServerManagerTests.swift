@@ -108,14 +108,15 @@ private final class FakeObserver: ProcessObserving {
 private struct FakeClaude: ClaudeProviding {
     var problem: ServerProblem?
     var isIdle: Bool? = true
+    var others: [ListedSession] = []
 
     func installation(customPath: String?) async throws(ServerProblem) -> ClaudeInstallation {
         if let problem { throw problem }
         return ClaudeInstallation(path: "/fake/claude", version: "2.1.357", environment: [:])
     }
 
-    func sessionDetails(using installation: ClaudeInstallation) async -> [Int32: SessionDetails] {
-        [4243: SessionDetails(name: "Fix login", isIdle: isIdle)]
+    func sessions(using installation: ClaudeInstallation) async -> [ListedSession]? {
+        [ListedSession(pid: 4243, name: "Fix login", isIdle: isIdle)] + others
     }
 }
 
@@ -181,6 +182,17 @@ struct ServerManagerTests {
         #expect(!manager.config.folders[0].isActive)
         #expect(await launch.loaded.isEmpty)
         #expect(!FileManager.default.fileExists(atPath: paths.agentFile(for: folder.id).path))
+    }
+
+    @Test func sessionsFromATerminalAreListedApartFromOurs() async {
+        let terminal = ListedSession(pid: 77, name: "In a terminal", isIdle: false)
+        let manager = makeManager(claude: FakeClaude(others: [terminal]))
+        await manager.start(folder.id)
+        #expect(await waitUntil { manager.state(of: folder.id).sessions.count == 1 })
+        await manager.refreshPanel()
+        #expect(manager.otherSessions.map(\.pid) == [77])
+        #expect(manager.otherSessions.first?.memory == 1024)
+        #expect(manager.state(of: folder.id).sessions.map(\.name) == ["Fix login"])
     }
 
     private func waitUntilLaunchd(waitsOn operation: FakeLaunch.Operation) async -> Bool {

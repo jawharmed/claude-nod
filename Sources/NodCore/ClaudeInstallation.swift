@@ -16,34 +16,8 @@ public struct ClaudeInstallation: Equatable, Sendable {
 public protocol ClaudeProviding: Sendable {
     /// Finds `claude`, then checks its version and sign-in.
     func installation(customPath: String?) async throws(ServerProblem) -> ClaudeInstallation
-    /// Names and activity of running sessions, by process.
-    func sessionDetails(using installation: ClaudeInstallation) async -> [Int32: SessionDetails]
-}
-
-public struct SessionDetails: Equatable, Sendable {
-    public let name: String?
-    /// `nil` until Claude Code reports it, a few seconds after the session starts.
-    public let isIdle: Bool?
-
-    public init(name: String?, isIdle: Bool?) {
-        self.name = name
-        self.isIdle = isIdle
-    }
-
-    private struct Entry: Decodable {
-        let pid: Int32?
-        let name: String?
-        let status: String?
-    }
-
-    /// Parses `claude agents --json`, the documented way to read session state from a script.
-    static func parse(_ data: Data) -> [Int32: SessionDetails] {
-        guard let entries = try? JSONDecoder().decode([Entry].self, from: data) else { return [:] }
-        let pairs = entries.compactMap { entry in
-            entry.pid.map { ($0, SessionDetails(name: entry.name, isIdle: entry.status.map { $0 == "idle" })) }
-        }
-        return Dictionary(pairs, uniquingKeysWith: { first, _ in first })
-    }
+    /// Every session running on this Mac, or `nil` without an answer.
+    func sessions(using installation: ClaudeInstallation) async -> [ListedSession]?
 }
 
 public struct ClaudeProvider: ClaudeProviding {
@@ -95,10 +69,10 @@ public struct ClaudeProvider: ClaudeProviding {
         return ClaudeInstallation(path: path, version: version.description, environment: environment)
     }
 
-    public func sessionDetails(using installation: ClaudeInstallation) async -> [Int32: SessionDetails] {
+    public func sessions(using installation: ClaudeInstallation) async -> [ListedSession]? {
         let result = try? await runner.run(
             installation.path, ["agents", "--json"], environment: installation.environment)
-        return result.map { SessionDetails.parse($0.output) } ?? [:]
+        return result.flatMap { ListedSession.parse($0.output) }
     }
 
     /// Finds `claude` without checking that it can serve.

@@ -71,6 +71,8 @@ public final class ServerManager {
     private static let idleProcessorTime: TimeInterval = 2
 
     public private(set) var states: [UUID: ServerState] = [:]
+    /// Started outside the app, such as in a terminal. Only read while the panel is open.
+    public private(set) var otherSessions: [ListedSession] = []
     public private(set) var isOnline = true
     public private(set) var isPausedOnBattery = false
     /// Saved by the owner through `onConfigChange`.
@@ -536,15 +538,38 @@ public final class ServerManager {
         if memory != state(of: id).memory { states[id]?.memory = memory }
     }
 
-    /// Refreshes everything the panel shows, including session names.
+    /// Refreshes the sessions of every folder, including their names.
     public func refreshAll() async {
         for folder in runningFolders { refresh(folder.id) }
         guard sessionCount > 0 else { return }
+        await readSessionList()
+    }
+
+    /// Refreshes everything the panel shows. Returns whether `claude` could be asked.
+    @discardableResult
+    public func refreshPanel() async -> Bool {
+        for folder in runningFolders { refresh(folder.id) }
+        guard let listed = await readSessionList() else { return installation != nil }
+        let inspector = dependencies.inspector
+        // Read again: a session of ours may have started since.
+        let ours = Set(states.values.compactMap(\.pid).flatMap { inspector.sessions(ofServer: $0) }.map(\.pid))
+        let others = listed.filter { !ours.contains($0.pid) }.map { session in
+            var session = session
+            session.memory = inspector.memory(ofTree: session.pid)
+            return session
+        }
+        if others != otherSessions { otherSessions = others }
+        return true
+    }
+
+    @discardableResult
+    private func readSessionList() async -> [ListedSession]? {
         if installation == nil {
             installation = try? await dependencies.claude.installation(customPath: config.claudePath)
         }
-        guard let installation else { return }
-        let details = await dependencies.claude.sessionDetails(using: installation)
+        guard let installation else { return nil }
+        let listed = await dependencies.claude.sessions(using: installation)
+        let details = Dictionary((listed ?? []).map { ($0.pid, $0) }, uniquingKeysWith: { first, _ in first })
         for id in states.keys {
             for index in state(of: id).sessions.indices {
                 let detail = details[state(of: id).sessions[index].pid]
@@ -555,6 +580,7 @@ public final class ServerManager {
                 }
             }
         }
+        return listed
     }
 
     /// Ends one session. A message sent from the phone brings it back.
@@ -653,6 +679,8 @@ public final class ServerManager {
 
     #if DEBUG
         /// Shows invented states, for screenshots.
-        public func showDemo(_ demo: [UUID: ServerState]) { states = demo }
+        public func showDemo(_ demo: [UUID: ServerState], others: [ListedSession]) {
+            (states, otherSessions) = (demo, others)
+        }
     #endif
 }

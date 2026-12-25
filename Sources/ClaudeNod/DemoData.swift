@@ -19,14 +19,27 @@
                 config.claudePath = "/Users/you/.local/bin/claude"
                 config.preventsSleep = true
                 config.command = CommandConfig(isEnabled: true, roots: ["/Users/you/Projects"])
+                config.remote = RemoteHostConfig(isEnabled: true, host: "my-vps")
                 config.service.isEnabled = true
                 config.service.name = "Home server"
                 config.service.url = "https://service.example/health"
                 config.service.repository = "example/service"
             }
-            model.manager.showDemo([
-                projects.id: state(minutes: 134, sessions: [("Plan the release", 95, 118), ("Review notes", 40, 96)]),
-                app.id: state(minutes: 48, sessions: [("Fix login", 12, 131)]),
+            model.manager.showDemo(
+                [
+                    projects.id: state(
+                        minutes: 134, sessions: [("Plan the release", 95, 118), ("Review notes", 40, 96)]),
+                    app.id: state(minutes: 48, sessions: [("Fix login", 12, 131)]),
+                ],
+                others: [
+                    ListedSession(
+                        pid: 1, name: "Update the docs", directory: "/Users/you/Projects/website",
+                        startedAt: .now - 26 * 60, isIdle: false, memory: 214 * 1_048_576)
+                ])
+            model.remote.showDemo([
+                ListedSession(
+                    pid: 1, name: "Check the backups", directory: "/home/you/backups", startedAt: .now - 72 * 60,
+                    isIdle: true)
             ])
             model.service.show(
                 ServiceStatus(version: "1.0.8", isReachable: true, freshness: .upToDate, checkedAt: .now))
@@ -37,8 +50,13 @@
                 open(environment["CLAUDE_NOD_DEMO"] ?? "", in: model)
                 guard let file = environment["CLAUDE_NOD_SCREENSHOT"] else { return }
                 try? await Task.sleep(for: .seconds(2))  // Charts and lists settle.
-                try saveScreenshot(to: URL(filePath: file))
-                exit(0)
+                do {
+                    try saveScreenshot(to: URL(filePath: file))
+                    exit(0)
+                } catch {  // A click elsewhere closes the panel.
+                    FileHandle.standardError.write(Data("No window to save. Try again without clicking.\n".utf8))
+                    exit(1)
+                }
             }
         }
 

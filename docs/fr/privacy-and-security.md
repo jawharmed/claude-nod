@@ -28,7 +28,7 @@ Seul votre utilisateur peut lire ces fichiers. Claude Nod ne stocke ni mot de pa
 
 ## Ce qui passe par le réseau
 
-Claude Nod n'a ni télémétrie, ni compte, ni recherche de mises à jour. Ses seules requêtes concernent le [service surveillé](monitored-service.md), si vous l'activez. Les QR codes sont dessinés sur votre Mac.
+Claude Nod n'a ni télémétrie, ni compte, ni recherche de mises à jour. Il n'utilise le réseau que pour deux options, désactivées par défaut : le [service surveillé](monitored-service.md) et les [sessions d'un serveur](other-sessions.md), par SSH. Les QR codes sont dessinés sur votre Mac.
 
 Claude Code, lui, communique avec Anthropic. Voir sa [page sur l'usage des données](https://code.claude.com/docs/fr/data-usage).
 

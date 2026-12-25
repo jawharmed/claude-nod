@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     private enum Pane: String, CaseIterable, Identifiable {
-        case general, folders, power, command, service, privacy
+        case general, folders, power, command, service, remote, privacy
 
         var id: Self { self }
 
@@ -13,6 +13,7 @@ struct SettingsView: View {
             case .power: "Sleep and Battery"
             case .command: "nod Command"
             case .service: "Monitored Service"
+            case .remote: "Sessions on a Server"
             case .privacy: "Security and Privacy"
             }
         }
@@ -24,6 +25,7 @@ struct SettingsView: View {
             case .power: "battery.75percent"
             case .command: "terminal"
             case .service: "waveform.path.ecg"
+            case .remote: "server.rack"
             case .privacy: "hand.raised"
             }
         }
@@ -45,6 +47,7 @@ struct SettingsView: View {
                 case .power: PowerSettings()
                 case .command: CommandSettings()
                 case .service: ServiceSettings()
+                case .remote: RemoteSettings()
                 case .privacy: PrivacySettings()
                 }
             }
