@@ -28,7 +28,7 @@ Only your user can read these files. Claude Nod stores no password, token or API
 
 ## What goes over the network
 
-Claude Nod has no telemetry, no account and no update check. Its only requests are for the [monitored service](monitored-service.md), if you turn it on. QR codes are drawn on your Mac.
+Claude Nod has no telemetry, no account and no update check. It only uses the network for two options, both off by default: the [monitored service](monitored-service.md), and the [sessions of a server](other-sessions.md), over SSH. QR codes are drawn on your Mac.
 
 Claude Code itself talks to Anthropic. See its [data usage page](https://code.claude.com/docs/en/data-usage).
 

@@ -78,14 +78,19 @@ import Testing
 
     @Test func readsSessionNamesAndActivity() {
         let json = """
-            [{"pid": 10, "name": "Fix login", "status": "busy", "cwd": "/a"}, {"pid": 11, "status": "idle"},
+            [{"pid": 10, "name": "Fix login", "status": "busy", "cwd": "/a/my-app", "startedAt": 1000500},
+             {"pid": 10, "name": "same process"}, {"pid": 11, "status": "idle"},
              {"pid": 12, "name": "just started"}, {"name": "no process"}]
             """
         #expect(
-            SessionDetails.parse(Data(json.utf8)) == [
-                10: SessionDetails(name: "Fix login", isIdle: false), 11: SessionDetails(name: nil, isIdle: true),
-                12: SessionDetails(name: "just started", isIdle: nil),
+            ListedSession.parse(Data(json.utf8)) == [
+                ListedSession(
+                    pid: 10, name: "Fix login", directory: "/a/my-app",
+                    startedAt: Date(timeIntervalSince1970: 1000.5), isIdle: false),
+                ListedSession(pid: 11, isIdle: true),
+                ListedSession(pid: 12, name: "just started"),
             ])
+        #expect(ListedSession.parse(Data("error: unknown option".utf8)) == nil)
     }
 }
 

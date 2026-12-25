@@ -18,7 +18,7 @@ struct PrivacySettings: View {
         }
         Section("On this Mac") {
             Caption(
-                "Claude Nod collects nothing and stores no password or key. Its only network requests are for the monitored service, if you turn it on."
+                "Claude Nod collects nothing and stores no password or key. It only uses the network for the monitored service and the sessions of a server, if you turn them on."
             )
             HStack {
                 Button("Show Logs", action: showLogs)

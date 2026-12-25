@@ -16,6 +16,7 @@ First release.
 - Sessions on demand: a folder that waits for a message only uses the memory of its server.
 - Settings for each folder: permission mode, new sessions, session limit and name prefix.
 - `nod` command, off by default, to open another project from a session.
+- Sessions started outside the app, on this Mac and optionally on a server over SSH, in a view-only list.
 - Session list with duration and memory, QR code, dashboard, and private logs with rotation.
 - Options to keep the Mac awake and to choose what happens on battery.
 - Optional monitored service, compared with its latest GitHub release.

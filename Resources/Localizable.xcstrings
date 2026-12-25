@@ -81,6 +81,16 @@
         }
       }
     },
+    "A name from your SSH configuration, or user@address. Claude Nod can't type a password or a passphrase: your key must be loaded in the SSH agent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un nom de votre configuration SSH, ou utilisateur@adresse. Claude Nod ne peut taper ni mot de passe ni phrase secrète : votre clé doit être chargée dans l’agent SSH."
+          }
+        }
+      }
+    },
     "About Claude Nod" : {
       "localizations" : {
         "fr" : {
@@ -417,6 +427,16 @@
         }
       }
     },
+    "Claude Code couldn't list its sessions. Update it on the server." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code n’a pas pu lister ses sessions. Mettez-le à jour sur le serveur."
+          }
+        }
+      }
+    },
     "Claude Code doesn't trust this folder yet. Only you can approve it." : {
       "localizations" : {
         "fr" : {
@@ -517,12 +537,12 @@
         }
       }
     },
-    "Claude Nod collects nothing and stores no password or key. Its only network requests are for the monitored service, if you turn it on." : {
+    "Claude Nod collects nothing and stores no password or key. It only uses the network for the monitored service and the sessions of a server, if you turn them on." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Nod ne collecte rien et ne stocke ni mot de passe ni clé. Ses seules requêtes réseau concernent le service surveillé, si vous l’activez."
+            "value" : "Claude Nod ne collecte rien et ne stocke ni mot de passe ni clé. Il n’utilise le réseau que pour le service surveillé et les sessions d’un serveur, si vous les activez."
           }
         }
       }
@@ -797,6 +817,16 @@
         }
       }
     },
+    "Enter a name without spaces, such as my-server or you@server.example." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez un nom sans espace, comme my-server ou you@server.example."
+          }
+        }
+      }
+    },
     "Erase" : {
       "localizations" : {
         "fr" : {
@@ -993,6 +1023,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment le mettre à jour"
+          }
+        }
+      }
+    },
+    "Idle" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inactive"
           }
         }
       }
@@ -1237,6 +1277,16 @@
         }
       }
     },
+    "No session running" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune session en cours"
+          }
+        }
+      }
+    },
     "No valid address" : {
       "localizations" : {
         "fr" : {
@@ -1253,6 +1303,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune (une seule session)"
+          }
+        }
+      }
+    },
+    "Not checked yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore vérifié"
           }
         }
       }
@@ -1434,6 +1494,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir sur ce Mac"
+          }
+        }
+      }
+    },
+    "Other sessions on this Mac" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres sessions sur ce Mac"
           }
         }
       }
@@ -1789,6 +1859,16 @@
         }
       }
     },
+    "Server" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur"
+          }
+        }
+      }
+    },
     "Session name prefix" : {
       "localizations" : {
         "fr" : {
@@ -1815,6 +1895,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nombre maximal de sessions"
+          }
+        }
+      }
+    },
+    "Sessions on %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessions sur %@"
+          }
+        }
+      }
+    },
+    "Sessions on a Server" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessions d’un serveur"
           }
         }
       }
@@ -1919,6 +2019,16 @@
         }
       }
     },
+    "Show the sessions of a server" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les sessions d’un serveur"
+          }
+        }
+      }
+    },
     "Sign In…" : {
       "localizations" : {
         "fr" : {
@@ -2005,6 +2115,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarrer les sessions à la demande"
+          }
+        }
+      }
+    },
+    "Started outside Claude Nod, such as in a terminal." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancées hors de Claude Nod, dans un terminal par exemple."
           }
         }
       }
@@ -2139,6 +2259,16 @@
         }
       }
     },
+    "The claude command wasn't found on the server." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande claude est introuvable sur le serveur."
+          }
+        }
+      }
+    },
     "The current task stops. A message from your phone brings the session back." : {
       "localizations" : {
         "fr" : {
@@ -2199,12 +2329,32 @@
         }
       }
     },
+    "The server can't be reached." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur est injoignable."
+          }
+        }
+      }
+    },
     "The server couldn't start: %@" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le serveur n’a pas pu démarrer : %@"
+          }
+        }
+      }
+    },
+    "The server refused the connection. If your SSH key has a passphrase, load it with ssh-add, then check again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a refusé la connexion. Si votre clé SSH a une phrase secrète, chargez-la avec ssh-add, puis vérifiez de nouveau."
           }
         }
       }
@@ -2265,6 +2415,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce dossier a été déplacé ou supprimé."
+          }
+        }
+      }
+    },
+    "This server isn't approved yet. Connect to it once with ssh in Terminal, then check again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce serveur n’est pas encore approuvé. Connectez-vous-y une fois avec ssh dans le Terminal, puis vérifiez de nouveau."
           }
         }
       }
@@ -2379,6 +2539,16 @@
         }
       }
     },
+    "When you open the panel, connects with your SSH access and asks Claude Code for its sessions." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À l’ouverture du panneau, se connecte avec votre accès SSH et demande ses sessions à Claude Code."
+          }
+        }
+      }
+    },
     "Where are your projects?" : {
       "localizations" : {
         "fr" : {
@@ -2415,6 +2585,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans le même dossier"
+          }
+        }
+      }
+    },
+    "Working" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cours"
           }
         }
       }

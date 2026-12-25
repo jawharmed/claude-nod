@@ -44,6 +44,7 @@ Then turn on [Require trusted devices](https://code.claude.com/docs/en/remote-co
 - **Open another project from your phone** with the optional [`nod` command](docs/en/nod-command.md), limited to the folders you allow.
 - **Sessions on demand.** A folder that waits uses about 25 MB. Its session starts when you write to it.
 - **Sessions at a glance**: project, duration, memory, and a button to end each one.
+- **Your other sessions too**: those you started in a terminal, and optionally [those of a server](docs/en/other-sessions.md), over SSH. View only.
 - **[Dashboard](docs/en/dashboard.md)** with activity, sessions and memory. The history stays on your Mac.
 - **[Sleep and battery](docs/en/sleep-and-battery.md)** options to keep the Mac awake, or to stop servers on battery.
 - **[Monitored service](docs/en/monitored-service.md)**: see whether a web service of yours answers and is up to date. Optional.
@@ -68,7 +69,7 @@ A folder that waits for a message only needs its server. The session starts with
 
 - Claude asks before it acts: manual approval is the default, and `bypassPermissions` isn't offered.
 - Claude Nod never approves a folder for you and never edits Claude Code's files.
-- It has no telemetry and stores no password or key. Its only network requests are for the monitored service, if you turn it on.
+- It has no telemetry and stores no password or key. It only uses the network for the monitored service and the sessions of a server, if you turn them on.
 
 Read [Privacy and security](docs/en/privacy-and-security.md) and [SECURITY.md](SECURITY.md).
 
@@ -89,6 +90,7 @@ Read [Privacy and security](docs/en/privacy-and-security.md) and [SECURITY.md](S
 - [Sleep and battery](docs/en/sleep-and-battery.md)
 - [Dashboard](docs/en/dashboard.md)
 - [Monitored service](docs/en/monitored-service.md)
+- [Other sessions](docs/en/other-sessions.md)
 - [Troubleshooting](docs/en/troubleshooting.md)
 - [Architecture](docs/en/architecture.md)
 - [Privacy and security](docs/en/privacy-and-security.md)

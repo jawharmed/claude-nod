@@ -29,6 +29,6 @@ Si votre version n'a jamais été publiée sur GitHub, Claude Nod compare les nu
 
 ## Usage du réseau
 
-Claude Nod vérifie toutes les 3, 6, 12 ou 24 heures, et quand vous cliquez sur la flèche ronde. Il contacte l'adresse que vous avez saisie et `api.github.com`, sans compte ni cookie. Ce sont ses seules requêtes réseau.
+Claude Nod vérifie toutes les 3, 6, 12 ou 24 heures, et quand vous cliquez sur la flèche ronde. Il contacte l'adresse que vous avez saisie et `api.github.com`, sans compte ni cookie.
 
 Si le service est sur votre réseau local, macOS demande une autorisation la première fois.
