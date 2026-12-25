@@ -61,7 +61,14 @@
         }
 
         /// `panel`, the name of a window, or `tour` to open and close them all before measuring memory.
-        private static func open(_ screen: String, in model: AppModel) {
+        /// `help:server` or `settings:remote` also chooses the page.
+        private static func open(_ request: String, in model: AppModel) {
+            let parts = request.split(separator: ":").map(String.init)
+            let screen = parts.first ?? ""
+            if parts.count > 1 {
+                model.helpTopic = HelpTopic(rawValue: parts[1])
+                model.settingsPane = SettingsPane(rawValue: parts[1])
+            }
             if screen == "tour" {
                 Task { await tour(model) }
             } else if let window = WindowPresenter.Kind(rawValue: screen) {
@@ -72,7 +79,7 @@
         }
 
         private static func tour(_ model: AppModel) async {
-            for window in [WindowPresenter.Kind.dashboard, .settings, .about] {
+            for window in [WindowPresenter.Kind.dashboard, .settings, .help, .about] {
                 model.windows.show(window)
                 try? await Task.sleep(for: .seconds(2))
                 model.windows.close(window)

@@ -31,7 +31,7 @@ struct PanelView: View {
                 PanelFooter { isShowingCode = true }
             }
         }
-        .frame(width: 360)
+        .frame(width: 380)
         .task { await keepFresh() }
     }
 

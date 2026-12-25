@@ -5,7 +5,7 @@ import SwiftUI
 @MainActor
 final class WindowPresenter: NSObject, NSWindowDelegate {
     enum Kind: String {
-        case welcome, settings, dashboard, about
+        case welcome, settings, dashboard, help, about
     }
 
     private unowned let model: AppModel
@@ -34,15 +34,16 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
 
     private func makeWindow(_ kind: Kind) -> NSWindow {
         let controller = NSHostingController(rootView: content(of: kind))
-        let isResizable = kind == .settings || kind == .dashboard
+        let isResizable = [.settings, .dashboard, .help].contains(kind)
         // Resizable windows keep their own size, down to the minimum of their content.
         controller.sizingOptions = isResizable ? .minSize : .preferredContentSize
         let window = NSWindow(contentViewController: controller)
         window.isReleasedWhenClosed = false
+        window.tabbingMode = .disallowed  // The help is read next to the settings, not over them.
         window.delegate = self
         window.title = title(of: kind)
         switch kind {
-        case .settings, .dashboard:
+        case .settings, .dashboard, .help:
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.setContentSize(kind == .settings ? NSSize(width: 720, height: 520) : NSSize(width: 760, height: 640))
             window.center()
@@ -61,6 +62,7 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
         case .welcome: String(localized: "Welcome to Claude Nod")
         case .settings: String(localized: "Settings")
         case .dashboard: String(localized: "Dashboard")
+        case .help: String(localized: "Help")
         case .about: String(localized: "About Claude Nod")
         }
     }
@@ -70,6 +72,7 @@ final class WindowPresenter: NSObject, NSWindowDelegate {
         case .welcome: AnyView(WelcomeView().environment(model))
         case .settings: AnyView(SettingsView().environment(model))
         case .dashboard: AnyView(DashboardView().environment(model))
+        case .help: AnyView(HelpView().environment(model))
         case .about: AnyView(AboutView())
         }
     }

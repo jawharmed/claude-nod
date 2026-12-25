@@ -1,6 +1,7 @@
 #!/bin/bash
 # Saves a picture of one window, filled with invented data. Needs a debug build.
-#   scripts/screenshot.sh <panel|dashboard|settings|welcome|about> <output.png> [en|fr] [Light|Dark]
+#   scripts/screenshot.sh <panel|dashboard|settings|help|welcome|about> <output.png> [en|fr] [Light|Dark]
+# Add a page to choose it, as in help:server or settings:remote.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

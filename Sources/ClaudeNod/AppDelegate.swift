@@ -58,5 +58,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func showSettings() { model?.windows.show(.settings) }
     @objc func showDashboard() { model?.windows.show(.dashboard) }
+    @objc func showHelp() { model?.windows.show(.help) }
     @objc func showAbout() { model?.windows.show(.about) }
 }

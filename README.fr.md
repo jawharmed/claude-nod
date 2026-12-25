@@ -11,7 +11,7 @@ Claude Nod est une app native de la barre des menus, pour les personnes qui util
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-fr-dark.png">
-    <img src="docs/images/panel-fr.png" width="386" alt="Le panneau de Claude Nod : Remote Control est actif, avec trois dossiers, trois sessions et leur mémoire.">
+    <img src="docs/images/panel-fr.png" width="406" alt="Le panneau de Claude Nod : Remote Control est actif, avec trois dossiers, trois sessions et leur mémoire.">
   </picture>
 </p>
 
@@ -48,6 +48,7 @@ Activez ensuite [Require trusted devices](https://code.claude.com/docs/fr/remote
 - **[Tableau de bord](docs/fr/dashboard.md)** avec l'activité, les sessions et la mémoire. L'historique reste sur votre Mac.
 - Options de **[veille et batterie](docs/fr/sleep-and-battery.md)** pour garder le Mac éveillé, ou arrêter les serveurs sur batterie.
 - **[Service surveillé](docs/fr/monitored-service.md)** : voyez si un de vos services web répond et s'il est à jour. Facultatif.
+- **Aide intégrée** : ce que signifie chaque partie du panneau, et chaque option configurée pas à pas.
 - **Français et anglais**, clair et sombre, VoiceOver et clavier.
 
 ## Mémoire et processeur
@@ -57,7 +58,7 @@ Mesures au repos pendant une minute, sur un Mac Intel avec macOS 15.8 et Claude 
 | | Mémoire | Processeur |
 | --- | --- | --- |
 | Claude Nod, panneau fermé | 24 Mo | 0,00 % |
-| Claude Nod, après avoir ouvert et fermé toutes les fenêtres | 31 Mo | 0,00 % |
+| Claude Nod, après avoir ouvert et fermé toutes les fenêtres | 37 Mo | 0,02 % |
 | Un serveur `claude remote-control` | 25 Mo | 0,08 % |
 | Une session inactive, sans ses serveurs MCP | 62 Mo | 0,18 % |
 

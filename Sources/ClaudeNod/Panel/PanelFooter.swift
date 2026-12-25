@@ -16,6 +16,11 @@ struct PanelFooter: View {
             Button("Settings", systemImage: "gearshape") { model.windows.show(.settings) }
                 .keyboardShortcut(",")
             Spacer(minLength: 4)
+            Button("Help", systemImage: "questionmark.circle") { model.windows.show(.help) }
+                .labelStyle(.iconOnly)
+                .help("Help")
+                .keyboardShortcut("?")
+            Spacer(minLength: 4)
             Button("Quit", systemImage: "xmark.rectangle", action: quit)
                 .labelStyle(.iconOnly)
                 .help("Quit Claude Nod")

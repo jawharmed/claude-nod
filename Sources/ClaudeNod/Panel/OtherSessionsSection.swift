@@ -39,6 +39,10 @@ struct RemoteSessionsSection: View {
                 ListedSessionRows(sessions: remote.sessions)
             } else {
                 RemoteStatusText(remote: remote)
+                if remote.problem != nil, !remote.isChecking {
+                    Button("Get Help") { model.showHelp(.server) }
+                        .controlSize(.small)
+                }
             }
         }
         .padding()
@@ -94,33 +98,22 @@ private struct ListedSessionRow: View {
     let session: ListedSession
 
     var body: some View {
-        HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(spacing: 8) {
                 Text(session.name ?? String(localized: "New session"))
                     .lineLimit(1)
-                TimelineView(.everyMinute) { context in
-                    Text(detail(at: context.date))
+                Spacer()
+                if let isIdle = session.isIdle {
+                    Text(isIdle ? "Idle" : "Working")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
                 }
             }
-            Spacer()
-            if let isIdle = session.isIdle {
-                Text(isIdle ? "Idle" : "Working")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+            SessionDetail(folder: session.folderName, startedAt: session.startedAt, memory: session.memory)
         }
+        .contentShape(.rect)
+        .help(session.directory ?? "")
         .accessibilityElement(children: .combine)
-    }
-
-    private func detail(at date: Date) -> String {
-        [
-            session.folderName,
-            session.startedAt.map { Format.duration(date.timeIntervalSince($0)) },
-            session.memory.map(Format.memory),
-        ].compactMap(\.self).joined(separator: " · ")
     }
 }
 

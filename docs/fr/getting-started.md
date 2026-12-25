@@ -33,6 +33,7 @@ La tête s'incline une fois quand une session démarre. Elle reste immobile si *
 - La flèche ronde redémarre tous les dossiers actifs, par exemple après une mise à jour de Claude Code. Les sessions reviennent.
 - Le bouton marche/arrêt d'une ligne n'agit que sur ce dossier. Faites un clic droit sur la ligne pour redémarrer, ouvrir dans Claude, afficher le log ou retirer le dossier de la liste.
 - Le ✕ à côté d'une session ne termine que cette session. Un message depuis votre téléphone la relance.
+- Le **?** ouvre l'aide. Le **?** des réglages ouvre la page qui explique l'option affichée.
 
 ## Arrêter et revenir
 

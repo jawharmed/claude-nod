@@ -100,6 +100,7 @@ enum Links {
     static let remoteControlHelp = URL(string: "https://code.claude.com/docs/en/remote-control#troubleshooting")!
     static let trustedDevices = URL(string: "https://claude.ai/settings/account")!
     static let repository = URL(string: "https://github.com/jawharmed/claude-nod")!
+    static let issues = URL(string: "https://github.com/jawharmed/claude-nod/issues")!
     static let documentation = URL(string: "https://github.com/jawharmed/claude-nod/tree/main/docs")!
 }
 
@@ -123,7 +124,7 @@ extension AppModel {
         case .showHelp: open(Links.remoteControlHelp)
         case .removeFolder: Task { await manager.removeFolder(folder.id) }
         case .tryAgain: Task { await manager.start(folder.id) }
-        case .openSettings: windows.show(.settings)
+        case .openSettings: showSettings(.general)
         case .signIn: ask(.signIn) { try $0.signIn() }
         case .approveInTerminal: ask(.approval(folder.id)) { try $0.approve(folder) }
         }

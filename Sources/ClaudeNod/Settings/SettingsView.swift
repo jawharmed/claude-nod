@@ -1,47 +1,20 @@
 import SwiftUI
 
 struct SettingsView: View {
-    private enum Pane: String, CaseIterable, Identifiable {
-        case general, folders, power, command, service, remote, privacy
+    @Environment(AppModel.self) private var model
 
-        var id: Self { self }
-
-        var title: LocalizedStringKey {
-            switch self {
-            case .general: "General"
-            case .folders: "Folders"
-            case .power: "Sleep and Battery"
-            case .command: "nod Command"
-            case .service: "Monitored Service"
-            case .remote: "Sessions on a Server"
-            case .privacy: "Security and Privacy"
-            }
-        }
-
-        var symbol: String {
-            switch self {
-            case .general: "gearshape"
-            case .folders: "folder"
-            case .power: "battery.75percent"
-            case .command: "terminal"
-            case .service: "waveform.path.ecg"
-            case .remote: "server.rack"
-            case .privacy: "hand.raised"
-            }
-        }
-    }
-
-    @State private var pane: Pane? = .general
+    private var pane: SettingsPane { model.settingsPane ?? .general }
 
     var body: some View {
+        @Bindable var model = model
         NavigationSplitView {
-            List(Pane.allCases, selection: $pane) { pane in
+            List(SettingsPane.allCases, selection: $model.settingsPane) { pane in
                 Label(pane.title, systemImage: pane.symbol)
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 235)
         } detail: {
             Form {
-                switch pane ?? .general {
+                switch pane {
                 case .general: GeneralSettings()
                 case .folders: FolderSettings()
                 case .power: PowerSettings()
@@ -52,7 +25,11 @@ struct SettingsView: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle((pane ?? .general).title)
+            .navigationTitle(pane.title)
+            .toolbar {
+                Button("Help", systemImage: "questionmark.circle") { model.showHelp(pane.helpTopic) }
+                    .help("Help")
+            }
         }
         .frame(minWidth: 640, minHeight: 420)
     }

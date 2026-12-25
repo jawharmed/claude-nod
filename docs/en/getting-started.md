@@ -33,6 +33,7 @@ The head nods once when a session starts. It doesn't if **Reduce motion** is on 
 - The round arrow restarts every running folder, for example after a Claude Code update. Sessions come back.
 - The power button on a row acts on that folder only. Control-click a row for more: restart, open in Claude, show the log, remove from the list.
 - The ✕ next to a session ends that session only. A message from your phone brings it back.
+- The **?** opens the help. The **?** in the settings opens the page about the option you are looking at.
 
 ## Stop and come back
 
