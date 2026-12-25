@@ -32,7 +32,8 @@ public struct LaunchAgent: Equatable, Sendable {
             "ExitTimeOut": 20,
             // Without this, macOS throttles the server as a background job.
             "ProcessType": "Interactive",
-            "Umask": 0o077,
+            // System Settings then shows Claude Nod, not claude, among the background items.
+            "AssociatedBundleIdentifiers": AppPaths.bundleIdentifier,
         ]
         return try PropertyListSerialization.data(fromPropertyList: contents, format: .xml, options: 0)
     }

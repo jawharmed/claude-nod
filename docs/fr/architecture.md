@@ -52,4 +52,4 @@ Chaque session est un processus enfant du serveur, avec son identifiant dans ses
 
 ## Le socket de nod
 
-`nod` et l'app communiquent par un socket Unix que seul votre utilisateur peut ouvrir. L'app vérifie aussi l'utilisateur de chaque connexion. Une demande contient une action et un dossier, rien d'autre : il n'existe aucun moyen de demander un mode de permission.
+`nod` et l'app communiquent par un socket Unix que seul votre utilisateur peut ouvrir. L'app vérifie aussi l'utilisateur de chaque connexion. Une demande contient une action, un dossier et le répertoire d'où elle vient, rien d'autre : il n'existe aucun moyen de demander un mode de permission.

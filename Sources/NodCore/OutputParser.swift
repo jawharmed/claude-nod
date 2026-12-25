@@ -15,7 +15,7 @@ public enum OutputParser {
         if line.hasPrefix("Code anywhere"), let url = claudeURL(in: line) {
             return .environment(url)
         }
-        if line == "Ready" || line.hasPrefix("Connected ·") { return .ready }
+        if line == "Ready" || line.hasPrefix("Connected ·") || line.hasPrefix("Reconnected") { return .ready }
         if line.hasPrefix("Reconnecting") { return .reconnecting }
         return ServerProblem.parse(line).map(ServerEvent.problem)
     }

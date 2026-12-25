@@ -16,10 +16,15 @@ enum ControlSocket {
     static func open() throws -> Int32 {
         let descriptor = socket(AF_UNIX, SOCK_STREAM, 0)
         guard descriptor >= 0 else { throw lastError() }
-        var enabled: Int32 = 1
-        setsockopt(descriptor, SOL_SOCKET, SO_NOSIGPIPE, &enabled, socklen_t(MemoryLayout<Int32>.size))
+        ignoreBrokenPipe(on: descriptor)
         _ = fcntl(descriptor, F_SETFD, FD_CLOEXEC)
         return descriptor
+    }
+
+    /// The other side may leave before the answer. That must not end the app.
+    static func ignoreBrokenPipe(on descriptor: Int32) {
+        var enabled: Int32 = 1
+        setsockopt(descriptor, SOL_SOCKET, SO_NOSIGPIPE, &enabled, socklen_t(MemoryLayout<Int32>.size))
     }
 
     static func setTimeout(_ seconds: Int, on descriptor: Int32) {
@@ -70,11 +75,34 @@ enum ControlSocket {
 }
 
 public enum ControlClient {
+    /// Longer than the slowest start, so a request is never abandoned while the app works on it.
+    private static let answerTimeout = 110
+
+    /// The app isn't running, or isn't ready yet. A crash leaves the socket's file behind.
+    public static func isNobodyListening(_ error: any Error) -> Bool {
+        [.ENOENT, .ECONNREFUSED].contains((error as? POSIXError)?.code)
+    }
+
+    /// Gives an app that is opening the time to listen. The request itself is sent only once.
+    public static func send(
+        _ request: ControlRequest, to socket: URL, waitingUpTo patience: TimeInterval
+    ) throws -> ControlResponse {
+        let deadline = Date.now.addingTimeInterval(patience)
+        while true {
+            do {
+                return try send(request, to: socket)
+            } catch {
+                guard isNobodyListening(error), Date.now < deadline else { throw error }
+                Thread.sleep(forTimeInterval: 0.25)
+            }
+        }
+    }
+
     /// Blocks until the app answers. Meant for the command-line tool.
     public static func send(_ request: ControlRequest, to socket: URL) throws -> ControlResponse {
         let descriptor = try ControlSocket.open()
         defer { close(descriptor) }
-        ControlSocket.setTimeout(60, on: descriptor)
+        ControlSocket.setTimeout(answerTimeout, on: descriptor)
         let address = try ControlSocket.address(for: socket.path)
         guard ControlSocket.withAddress(address, { connect(descriptor, $0, $1) }) == 0 else {
             throw ControlSocket.lastError()
@@ -121,6 +149,7 @@ public final class ControlServer: Sendable {
 
     private static func serve(_ client: Int32, handler: @escaping Handler) {
         ControlSocket.setTimeout(5, on: client)
+        ControlSocket.ignoreBrokenPipe(on: client)
         var user = uid_t.max
         var group = gid_t.max
         guard getpeereid(client, &user, &group) == 0, user == getuid(),

@@ -25,13 +25,14 @@ To let Claude know about it everywhere, add this to your own `~/.claude/CLAUDE.m
 
 ```markdown
 To open Remote Control in another project on this Mac, run `nod start <folder>`.
-`nod status` lists the folders. `nod stop <folder>` stops one.
+`nod status` shows the folders already in Claude Nod. `nod stop <folder>` stops one.
 ```
 
 ## Limits
 
 - `nod` only opens folders **inside** the allowed ones, never an allowed folder itself. Links and `..` are resolved first, so they can't lead outside.
-- `nod` can't approve a folder. The first time, approve the project on the Mac.
+- `nod` can't approve a folder. Claude Code asks for your approval on the Mac the first time, except in a subfolder of a folder you approved, when it isn't a git repository of its own. Claude Code then trusts it already, including the commands in its `.claude` settings.
+- `nod stop` never interrupts Claude while it works.
 - `nod` can't change a permission mode. A new project uses manual approval, and a project from your list keeps its settings.
 - A folder opened by `nod` stops after one hour without activity. You can change this in the settings. The delay is approximate: Claude Nod checks every 5 minutes.
 - A folder that isn't in your list leaves the panel once stopped.

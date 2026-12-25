@@ -21,7 +21,8 @@ Une session sur votre téléphone agit sur votre Mac, avec les droits de votre u
 | --- | --- |
 | `~/Library/Application Support/ClaudeNod` | Vos réglages et l'historique du [tableau de bord](dashboard.md) |
 | `~/Library/Logs/ClaudeNod` | Les logs des serveurs, 1 Mo chacun avec 3 copies plus anciennes |
-| `~/Library/LaunchAgents` | Un fichier par dossier actif, retiré à l'arrêt |
+| `~/Library/LaunchAgents` | Un fichier par dossier activé, retiré quand vous l'arrêtez |
+| `~/Library/Preferences/io.github.jawharmed.ClaudeNod.plist` | La taille et la position des fenêtres |
 
 Seul votre utilisateur peut lire ces fichiers. Claude Nod ne stocke ni mot de passe, ni jeton, ni clé d'API. Si votre shell définit l'adresse d'un proxy, elle va dans le LaunchAgent, car le serveur en a besoin : évitez d'y mettre un mot de passe.
 

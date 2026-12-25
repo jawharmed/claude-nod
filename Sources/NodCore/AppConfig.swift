@@ -18,6 +18,14 @@ public struct CommandConfig: Codable, Equatable, Sendable {
         self.roots = roots
         self.idleMinutes = idleMinutes
     }
+
+    /// Tolerates missing keys, so a setting added later never resets the others.
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        isEnabled = try values.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? false
+        roots = try values.decodeIfPresent([String].self, forKey: .roots) ?? []
+        idleMinutes = try values.decodeIfPresent(Int.self, forKey: .idleMinutes) ?? 60
+    }
 }
 
 public struct MonitoredServiceConfig: Codable, Equatable, Sendable {
@@ -33,6 +41,16 @@ public struct MonitoredServiceConfig: Codable, Equatable, Sendable {
     public var checkEveryHours = 6
 
     public init() {}
+
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        isEnabled = try values.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? false
+        name = try values.decodeIfPresent(String.self, forKey: .name) ?? ""
+        url = try values.decodeIfPresent(String.self, forKey: .url) ?? ""
+        versionField = try values.decodeIfPresent(String.self, forKey: .versionField) ?? "version"
+        repository = try values.decodeIfPresent(String.self, forKey: .repository) ?? ""
+        checkEveryHours = try values.decodeIfPresent(Int.self, forKey: .checkEveryHours) ?? 6
+    }
 }
 
 public struct AppConfig: Codable, Equatable, Sendable {

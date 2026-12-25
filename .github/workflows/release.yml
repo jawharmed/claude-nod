@@ -21,6 +21,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Refuse a tag that isn't on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
       # Without these secrets, the app gets an ad hoc signature.
       - name: Import the Developer ID certificate
         id: certificate

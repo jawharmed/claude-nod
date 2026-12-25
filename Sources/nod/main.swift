@@ -7,7 +7,7 @@ private let usage = """
     Usage:
       nod start <folder>   Start Remote Control in a folder
       nod stop <folder>    Stop it
-      nod status           List the folders nod can reach
+      nod status           Show the folders already in Claude Nod
 
     A folder can be a path, or the name of a folder inside the ones allowed in
     Claude Nod's settings. nod can't approve a folder or change a permission mode.
@@ -31,7 +31,11 @@ private func parseRequest(_ arguments: [String]) -> ControlRequest? {
 /// Opens the app in the background if it isn't there to answer.
 private func send(_ request: ControlRequest) -> ControlResponse? {
     let socket = AppPaths.standard().controlSocket
-    if let response = try? ControlClient.send(request, to: socket) { return response }
+    do {
+        return try ControlClient.send(request, to: socket)
+    } catch {
+        guard ControlClient.isNobodyListening(error) else { return nil }
+    }
 
     let opener = Process()
     opener.executableURL = URL(filePath: "/usr/bin/open")
@@ -41,10 +45,7 @@ private func send(_ request: ControlRequest) -> ControlResponse? {
     opener.waitUntilExit()
     guard opener.terminationStatus == 0 else { return nil }
 
-    for _ in 0..<20 where !FileManager.default.fileExists(atPath: socket.path) {
-        Thread.sleep(forTimeInterval: 0.5)
-    }
-    return try? ControlClient.send(request, to: socket)
+    return try? ControlClient.send(request, to: socket, waitingUpTo: 10)
 }
 
 let arguments = Array(CommandLine.arguments.dropFirst())

@@ -14,6 +14,20 @@ private actor FakeLaunch: LaunchControl {
     var output = "Connected · https://claude.ai/code/session_1\n"
     var exitsCleanly = false
     private var exitsAtOnce = false
+    private var held: Operation?
+    private(set) var waiting: Operation?
+
+    enum Operation { case load, unload }
+
+    /// Makes the next operation last until `release`.
+    func hold(_ operation: Operation) { held = operation }
+    func release() { (held, waiting) = (nil, nil) }
+
+    private func waitIfHeld(_ operation: Operation) async {
+        guard held == operation else { return }
+        waiting = operation
+        while held == operation { try? await Task.sleep(for: .milliseconds(5)) }
+    }
 
     func setOutput(_ text: String) { output = text }
     /// Prints `text`, then exits before anyone can watch it.
@@ -21,6 +35,7 @@ private actor FakeLaunch: LaunchControl {
     func setExitsCleanly() { exitsCleanly = true }
 
     func load(_ propertyList: URL) async throws {
+        await waitIfHeld(.load)
         let contents =
             try PropertyListSerialization.propertyList(from: Data(contentsOf: propertyList), format: nil)
             as? [String: Any]
@@ -39,6 +54,7 @@ private actor FakeLaunch: LaunchControl {
     }
 
     func unload(_ label: String) async throws {
+        await waitIfHeld(.unload)
         loaded.remove(label)
         running.remove(label)
     }
@@ -91,7 +107,7 @@ private final class FakeObserver: ProcessObserving {
 
 private struct FakeClaude: ClaudeProviding {
     var problem: ServerProblem?
-    var isIdle = true
+    var isIdle: Bool? = true
 
     func installation(customPath: String?) async throws(ServerProblem) -> ClaudeInstallation {
         if let problem { throw problem }
@@ -165,6 +181,48 @@ struct ServerManagerTests {
         #expect(!manager.config.folders[0].isActive)
         #expect(await launch.loaded.isEmpty)
         #expect(!FileManager.default.fileExists(atPath: paths.agentFile(for: folder.id).path))
+    }
+
+    private func waitUntilLaunchd(waitsOn operation: FakeLaunch.Operation) async -> Bool {
+        for _ in 0..<500 {
+            if await launch.waiting == operation { return true }
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        return false
+    }
+
+    @Test func aStopDuringAStartLeavesNoServerBehind() async {
+        await launch.hold(.load)
+        let manager = makeManager()
+        let start = Task { await manager.start(folder.id) }
+        #expect(await waitUntilLaunchd(waitsOn: .load))
+        let stop = Task { await manager.stop(folder.id) }
+        #expect(await waitUntil { phase(manager) == .stopping })
+        await launch.release()
+        await start.value
+        await stop.value
+        #expect(phase(manager) == .stopped)
+        #expect(await launch.loaded.isEmpty)
+    }
+
+    @Test func refusesALinkPutInPlaceOfTheFolder() async throws {
+        let elsewhere = try temporary.makeFolder("elsewhere")
+        try FileManager.default.removeItem(atPath: folder.path)
+        try FileManager.default.createSymbolicLink(atPath: folder.path, withDestinationPath: elsewhere)
+        let manager = makeManager()
+        await manager.start(folder.id)
+        #expect(phase(manager) == .failed(.folderMissing))
+        #expect(await launch.starts == 0)
+    }
+
+    @Test func aSlowMacGetsMoreTriesBeforeAnError() async {
+        let manager = makeManager(claude: FakeClaude(problem: .claudeTooSlow))
+        var reported = 0
+        manager.onProblem = { _, _ in reported += 1 }
+        await manager.start(folder.id)
+        #expect(phase(manager) != .failed(.claudeTooSlow))
+        #expect(await waitUntil { phase(manager) == .failed(.claudeTooSlow) })
+        #expect(reported == 1)
     }
 
     @Test func refusesASecondServerInTheSameFolder() async throws {
@@ -251,6 +309,36 @@ struct ServerManagerTests {
         #expect(await waitUntil { phase(manager) == .running })
     }
 
+    @Test func comesBackWhenTheChargerReturnsDuringThePause() async {
+        let manager = makeManager()
+        await manager.start(folder.id)
+        await launch.hold(.unload)
+        let pause = Task { await manager.setPausedOnBattery(true) }
+        #expect(await waitUntilLaunchd(waitsOn: .unload))
+        await manager.setPausedOnBattery(false)
+        await launch.release()
+        await pause.value
+        #expect(await waitUntil { phase(manager) == .running })
+    }
+
+    @Test func pausesServersFoundRunningOnBattery() async {
+        await launch.adopt(paths.label(for: folder.id))
+        let manager = makeManager()
+        await manager.setPausedOnBattery(true)
+        await manager.resume()
+        #expect(phase(manager) == .pausedOnBattery)
+        #expect(await launch.loaded.isEmpty)
+    }
+
+    @Test func showsAConnectionThatCameBack() async {
+        await launch.setOutput("Ready\nReconnecting · retrying in 65.8s\n")
+        let manager = makeManager()
+        await manager.start(folder.id)
+        #expect(await waitUntil { phase(manager) == .reconnecting })
+        manager.consume(["[2026-01-05T09:11:00.538Z] Reconnected after 1m 6s"], for: folder.id)
+        #expect(phase(manager) == .running)
+    }
+
     @Test func takesBackAServerThatOutlivedTheApp() async throws {
         await launch.adopt(paths.label(for: folder.id))
         let log = paths.logFile(for: folder.id).url
@@ -325,11 +413,12 @@ struct ServerManagerTests {
     }
 
     @Test(arguments: [
-        (isIdle: false, onDemand: true, mode: SpawnMode.sameDirectory),
+        (isIdle: Optional(false), onDemand: true, mode: SpawnMode.sameDirectory),
+        (isIdle: nil, onDemand: true, mode: .sameDirectory),
         (isIdle: true, onDemand: false, mode: .sameDirectory),
         (isIdle: true, onDemand: true, mode: .singleSession),
     ])
-    func keepsASessionThatWorksOrMustStay(isIdle: Bool, onDemand: Bool, mode: SpawnMode) async {
+    func keepsASessionThatWorksOrMustStay(isIdle: Bool?, onDemand: Bool, mode: SpawnMode) async {
         let manager = makeManager(claude: FakeClaude(isIdle: isIdle)) {
             $0.startsSessionsOnDemand = onDemand
             $0.folders[0].spawnMode = mode
@@ -368,6 +457,15 @@ struct ServerManagerTests {
         let stopped = await manager.handle(request(.stop, "my-app"))
         #expect(stopped.succeeded)
         #expect(manager.config.folders.isEmpty)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: paths.logs.path).isEmpty)
+    }
+
+    @Test func nodNeverInterruptsWork() async {
+        let manager = commandManager(claude: FakeClaude(isIdle: false))
+        _ = await manager.handle(request(.start, "my-app"))
+        let answer = await manager.handle(request(.stop, "my-app"))
+        #expect(!answer.succeeded)
+        #expect(manager.runningFolders.count == 1)
     }
 
     @Test func nodKeepsTheSettingsOfAKnownFolder() async {

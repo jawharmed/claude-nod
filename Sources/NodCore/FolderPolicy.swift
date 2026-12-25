@@ -44,6 +44,12 @@ public struct FolderPolicy: Sendable {
         return String(decoding: buffer.prefix { $0 != 0 }.map(UInt8.init(bitPattern:)), as: UTF8.self)
     }
 
+    /// The home folder, or one that contains it, would open far more than projects.
+    public static func isTooBroad(_ root: String, home: String = NSHomeDirectory()) -> Bool {
+        guard let home = realPath(home) else { return root == "/" }
+        return root == home || isStrict(home, inside: root)
+    }
+
     private static func isStrict(_ folder: String, inside root: String) -> Bool {
         let folderParts = folder.split(separator: "/")
         let rootParts = root.split(separator: "/")
