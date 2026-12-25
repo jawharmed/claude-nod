@@ -58,7 +58,7 @@ Measured at rest over one minute, on an Intel Mac with macOS 15.8 and Claude Cod
 | | Memory | Processor |
 | --- | --- | --- |
 | Claude Nod, panel closed | 24 MB | 0.00 % |
-| Claude Nod, after opening and closing every window | 31 MB | 0.00 % |
+| Claude Nod, after opening and closing every window | 37 MB | 0.02 % |
 | One `claude remote-control` server | 25 MB | 0.08 % |
 | One idle session, without its MCP servers | 62 MB | 0.18 % |
 

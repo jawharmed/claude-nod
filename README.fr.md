@@ -58,7 +58,7 @@ Mesures au repos pendant une minute, sur un Mac Intel avec macOS 15.8 et Claude 
 | | Mémoire | Processeur |
 | --- | --- | --- |
 | Claude Nod, panneau fermé | 24 Mo | 0,00 % |
-| Claude Nod, après avoir ouvert et fermé toutes les fenêtres | 31 Mo | 0,00 % |
+| Claude Nod, après avoir ouvert et fermé toutes les fenêtres | 37 Mo | 0,02 % |
 | Un serveur `claude remote-control` | 25 Mo | 0,08 % |
 | Une session inactive, sans ses serveurs MCP | 62 Mo | 0,18 % |
 
