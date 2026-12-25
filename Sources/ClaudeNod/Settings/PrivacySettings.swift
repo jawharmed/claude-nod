@@ -7,13 +7,13 @@ struct PrivacySettings: View {
     var body: some View {
         Section("Protect your account") {
             Caption(
-                "Anyone who can use your Claude account can act on this Mac through Remote Control. Turn on Require trusted devices in your Claude account."
+                "Anyone who can use your Claude account can act on this Mac through Remote Control. Turn on “Require trusted devices” in your Claude account."
             )
             Link("Open Claude Account Settings", destination: Links.trustedDevices)
         }
         Section("Notifications on your phone") {
             Caption(
-                "Claude Code sends them, and the choice is saved in your account, so Claude Nod can't show it here. To check it, run /config in Claude Code and look for Push when actions required."
+                "Claude Code sends them, and the choice is saved in your account, so Claude Nod can't show it here. To check it, run /config in Claude Code and look for “Push when actions required”."
             )
         }
         Section("On this Mac") {

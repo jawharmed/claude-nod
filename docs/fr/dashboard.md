@@ -1,5 +1,7 @@
 # Tableau de bord
 
+<img src="../images/dashboard-fr.png" width="760" alt="Le tableau de bord : temps d'activité, sessions et pic de mémoire, puis un graphique pour chacun">
+
 Cliquez sur **Tableau de bord** dans le panneau. Il montre les 7, 30 ou 90 derniers jours :
 
 - **Temps d'activité** : heures avec au moins un serveur actif. Deux serveurs en même temps comptent une fois.

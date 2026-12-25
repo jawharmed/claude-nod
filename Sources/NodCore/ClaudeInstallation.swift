@@ -164,7 +164,7 @@ public struct ClaudeProvider: ClaudeProviding {
         case "api_key": throw .wrongCredential(status.apiKeySource ?? "ANTHROPIC_API_KEY")
         case "api_key_helper": throw .wrongCredential("apiKeyHelper")
         case "oauth_token": throw .wrongCredential("CLAUDE_CODE_OAUTH_TOKEN")
-        case "third_party": throw .unsupportedConfiguration("third-party provider")
+        case "third_party": throw .thirdPartyProvider
         default: return
         }
     }

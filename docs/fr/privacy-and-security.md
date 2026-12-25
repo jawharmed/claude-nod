@@ -4,7 +4,7 @@
 
 Une session sur votre téléphone agit sur votre Mac, avec les droits de votre utilisateur. **Toute personne qui peut utiliser votre compte Claude peut faire de même.** Trois habitudes aident :
 
-1. Activez [Require trusted devices](https://code.claude.com/docs/fr/remote-control) dans votre compte Claude.
+1. Activez [Require trusted devices](https://code.claude.com/docs/fr/remote-control#appareils-de-confiance) dans votre compte Claude.
 2. Gardez le mode de permission **À chaque fois**, celui par défaut, pour approuver chaque action.
 3. Arrêtez les dossiers que vous n'utilisez pas.
 

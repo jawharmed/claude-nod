@@ -1,5 +1,7 @@
 # Dashboard
 
+<img src="../images/dashboard.png" width="760" alt="The dashboard: active time, sessions and peak memory, then one chart for each">
+
 Click **Dashboard** in the panel. It shows the last 7, 30 or 90 days:
 
 - **Active time**: hours with at least one server running. Two servers at the same time count once.

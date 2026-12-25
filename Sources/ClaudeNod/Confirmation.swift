@@ -31,7 +31,7 @@ enum Confirmation {
             : String(localized: "Stop \(sessions) sessions?")
         alert.informativeText = String(
             localized: """
-                They will stop answering on your phone. Start the same folder again within about 4 hours \
+                Sessions stop answering on your phone. Start the same folder again within about 4 hours \
                 to get them back.
                 """)
         alert.addButton(withTitle: String(localized: "Stop"))
@@ -54,15 +54,31 @@ enum Confirmation {
         return run(alert) == .alertFirstButtonReturn
     }
 
-    static func startMany(count: Int, memoryPerFolder: UInt64) -> Bool {
+    static func endBusySession() -> Bool {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Claude is still working. End this session anyway?")
+        alert.informativeText = String(
+            localized: "The current task stops. A message from your phone brings the session back.")
+        alert.addButton(withTitle: String(localized: "End Session"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        return run(alert) == .alertFirstButtonReturn
+    }
+
+    static func allowInSystemSettings() {
+        showError(
+            String(localized: "Allow Claude Nod in System Settings"),
+            detail: String(localized: "macOS turned this login item off. Turn Claude Nod back on in Login Items."))
+    }
+
+    static func startMany(count: Int, memoryPerFolder: UInt64?) -> Bool {
         let alert = NSAlert()
         alert.messageText = String(localized: "Run \(count) folders at once?")
-        let memory = memoryPerFolder.formatted(.byteCount(style: .memory))
-        alert.informativeText = String(
-            localized: """
-                Each folder runs its own server and at least one session: about \(memory) each right now, \
-                more while Claude works.
-                """)
+        let reason = String(localized: "Each folder runs its own server, and each session its own MCP servers.")
+        let figure = memoryPerFolder.map { memory in
+            String(
+                localized: "Right now a folder uses about \(Format.memory(memory)), more while Claude works.")
+        }
+        alert.informativeText = [reason, figure].compactMap(\.self).joined(separator: " ")
         alert.addButton(withTitle: String(localized: "Start"))
         alert.addButton(withTitle: String(localized: "Cancel"))
         return run(alert) == .alertFirstButtonReturn

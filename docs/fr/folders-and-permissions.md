@@ -21,7 +21,7 @@ Ouvrez **Réglages** > **Dossiers**. Les changements s'appliquent au prochain d�
 | Réglage | Effet |
 | --- | --- |
 | Claude demande avant d'agir | Le mode de permission des nouvelles sessions |
-| Les nouvelles sessions utilisent | Le dossier lui-même, un worktree git chacune, ou une seule session |
+| Nouvelles sessions | Dans le même dossier, chacune dans son worktree git, ou aucune (une seule session) |
 | Nombre maximal de sessions | De 1 à 32 en même temps |
 | Préfixe du nom des sessions | Début des noms sur votre téléphone. Par défaut : le nom du dossier |
 

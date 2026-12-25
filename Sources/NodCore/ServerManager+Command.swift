@@ -123,6 +123,8 @@ extension ServerManager {
         case .alreadyRunning: "another Remote Control server already runs in this folder"
         case .servedByClaudeApp: "the Claude desktop app already serves this folder"
         case .blockedByOrganization: "the organization's policy blocks Remote Control"
+        case .thirdPartyProvider:
+            "Claude Code uses a third-party provider, but Remote Control needs a claude.ai sign-in"
         case .unsupportedConfiguration(let detail), .other(let detail): detail
         case .noConnection: "Claude can't be reached"
         case .repeatedFailures(let message): "stopped several times in a row\(message.map { " (\($0))" } ?? "")"

@@ -66,6 +66,12 @@ struct CommandSettings: View {
     private func addRoot() {
         guard let url = FolderPicker.choose(), let path = FolderPolicy.realPath(url.path) else { return }
         guard !command.roots.contains(path) else { return }
+        guard !FolderPolicy.isTooBroad(path) else {
+            Confirmation.showError(
+                String(localized: "This folder is too broad."),
+                detail: String(localized: "Choose the folder that holds your projects, not your whole home folder."))
+            return
+        }
         model.manager.updateConfig { $0.command.roots.append(path) }
     }
 

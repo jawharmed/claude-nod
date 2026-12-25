@@ -7,7 +7,12 @@ struct SessionSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionTitle("Sessions")
+            VStack(alignment: .leading, spacing: 1) {
+                SectionTitle("Sessions")
+                Text("Memory includes each session's own MCP servers.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             if sessions.count > Self.visibleRows {
                 ScrollView { rows }
                     .frame(height: 210)
@@ -28,6 +33,7 @@ struct SessionSection: View {
 private struct SessionRow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @State private var isEnding = false
     let item: SessionItem
 
     var body: some View {
@@ -41,6 +47,9 @@ private struct SessionRow: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
+                .help(
+                    "Memory of this session and everything it started: its own copy of your MCP servers, and the commands Claude runs."
+                )
             }
             .accessibilityElement(children: .combine)
             Spacer()
@@ -49,6 +58,7 @@ private struct SessionRow: View {
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
                 .help("End this session. A message from your phone brings it back.")
+                .disabled(isEnding)
         }
         .contentShape(.rect)
         .contextMenu {
@@ -56,6 +66,7 @@ private struct SessionRow: View {
                 Button("Open in Claude") { openURL(url) }
             }
             Button("End Session", role: .destructive, action: end)
+                .disabled(isEnding)
         }
     }
 
@@ -66,5 +77,5 @@ private struct SessionRow: View {
         return [item.folder.name, duration, Format.memory(item.session.memory)].joined(separator: " · ")
     }
 
-    private func end() { model.manager.endSession(item.session, in: item.folder.id) }
+    private func end() { isEnding = model.end(item.session, in: item.folder) }
 }

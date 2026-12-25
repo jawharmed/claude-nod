@@ -141,6 +141,16 @@
         }
       }
     },
+    "Allow Claude Nod in System Settings" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez Claude Nod dans Réglages Système"
+          }
+        }
+      }
+    },
     "Allow a Folder…" : {
       "localizations" : {
         "fr" : {
@@ -181,22 +191,22 @@
         }
       }
     },
-    "Anyone who can use it can act on this Mac. Turn on Require trusted devices in your account." : {
+    "Anyone who can use it can act on this Mac. Turn on “Require trusted devices” in your account." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toute personne qui peut l’utiliser peut agir sur ce Mac. Activez « Require trusted devices » dans votre compte."
+            "value" : "Toute personne qui peut l’utiliser peut agir sur ce Mac. Activez « Require trusted devices » dans votre compte."
           }
         }
       }
     },
-    "Anyone who can use your Claude account can act on this Mac through Remote Control. Turn on Require trusted devices in your Claude account." : {
+    "Anyone who can use your Claude account can act on this Mac through Remote Control. Turn on “Require trusted devices” in your Claude account." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toute personne qui peut utiliser votre compte Claude peut agir sur ce Mac par Remote Control. Activez « Require trusted devices » dans votre compte Claude."
+            "value" : "Toute personne qui peut utiliser votre compte Claude peut agir sur ce Mac par Remote Control. Activez « Require trusted devices » dans votre compte Claude."
           }
         }
       }
@@ -237,6 +247,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retour"
+          }
+        }
+      }
+    },
+    "Can't reach Claude, retrying" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude injoignable, nouvel essai"
           }
         }
       }
@@ -321,6 +341,16 @@
         }
       }
     },
+    "Choose the folder that holds your projects, not your whole home folder." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez le dossier qui contient vos projets, pas tout votre dossier personnel."
+          }
+        }
+      }
+    },
     "Choose the folder where Claude will work." : {
       "localizations" : {
         "fr" : {
@@ -392,7 +422,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code n’a pas encore votre accord pour ce dossier. Vous seul pouvez l’approuver."
+            "value" : "Claude Code n’a pas encore votre accord pour ce dossier. Vous devez l’approuver vous-même."
           }
         }
       }
@@ -402,7 +432,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code a une question sur ce dossier. Lisez-la, puis répondez ici.\nQuand « Connected » s’affiche, faites Contrôle-C. Claude Nod démarre alors le dossier."
+            "value" : "Claude Code a une question sur ce dossier. Lisez-la, puis répondez ici.\nQuand « Connected » s’affiche, faites Contrôle-C. Claude Nod démarre alors le dossier."
           }
         }
       }
@@ -437,12 +467,12 @@
         }
       }
     },
-    "Claude Code sends them, and the choice is saved in your account, so Claude Nod can't show it here. To check it, run /config in Claude Code and look for Push when actions required." : {
+    "Claude Code sends them, and the choice is saved in your account, so Claude Nod can't show it here. To check it, run /config in Claude Code and look for “Push when actions required”." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code les envoie, et ce choix est enregistré dans votre compte : Claude Nod ne peut pas l’afficher ici. Pour le vérifier, lancez /config dans Claude Code et cherchez « Push when actions required »."
+            "value" : "Claude Code les envoie, et ce choix est enregistré dans votre compte : Claude Nod ne peut pas l’afficher ici. Pour le vérifier, lancez /config dans Claude Code et cherchez « Push when actions required »."
           }
         }
       }
@@ -462,7 +492,17 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code utilise %@. Remote Control ne marche qu’avec un compte claude.ai : retirez cette clé, puis connectez-vous."
+            "value" : "Claude Code utilise %@. Remote Control ne marche qu’avec un compte claude.ai : retirez cette clé, puis connectez-vous."
+          }
+        }
+      }
+    },
+    "Claude Code uses a third-party provider. Remote Control only works with a claude.ai account." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code passe par un fournisseur tiers. Remote Control ne fonctionne qu’avec un compte claude.ai."
           }
         }
       }
@@ -547,12 +587,22 @@
         }
       }
     },
+    "Claude is still working. End this session anyway?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude travaille encore. Terminer quand même cette session ?"
+          }
+        }
+      }
+    },
     "Claude is still working. Restart anyway?" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude travaille encore. Redémarrer quand même ?"
+            "value" : "Claude travaille encore. Redémarrer quand même ?"
           }
         }
       }
@@ -562,7 +612,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude travaille encore. Arrêter quand même ?"
+            "value" : "Claude travaille encore. Arrêter quand même ?"
           }
         }
       }
@@ -677,12 +727,12 @@
         }
       }
     },
-    "Each folder runs its own server and at least one session: about %@ each right now, more while Claude works." : {
+    "Each folder runs its own server, and each session its own MCP servers." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque dossier a son propre serveur et au moins une session : environ %@ chacun en ce moment, davantage quand Claude travaille."
+            "value" : "Chaque dossier a son propre serveur, et chaque session ses propres serveurs MCP."
           }
         }
       }
@@ -772,7 +822,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effacer l’historique ?"
+            "value" : "Effacer l’historique ?"
           }
         }
       }
@@ -877,6 +927,16 @@
         }
       }
     },
+    "Get their own git worktree" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chacune dans son worktree git"
+          }
+        }
+      }
+    },
     "GitHub repository" : {
       "localizations" : {
         "fr" : {
@@ -952,7 +1012,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laisser Remote Control actif après avoir quitté ?"
+            "value" : "Laisser Remote Control actif après avoir quitté ?"
           }
         }
       }
@@ -1023,6 +1083,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mémoire"
+          }
+        }
+      }
+    },
+    "Memory includes each session's own MCP servers." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mémoire comprend les serveurs MCP de chaque session."
+          }
+        }
+      }
+    },
+    "Memory of this session and everything it started: its own copy of your MCP servers, and the commands Claude runs." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mémoire de cette session et de tout ce qu’elle a lancé : sa propre copie de vos serveurs MCP et les commandes que Claude exécute."
           }
         }
       }
@@ -1127,12 +1207,12 @@
         }
       }
     },
-    "New sessions work in" : {
+    "New sessions" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les nouvelles sessions utilisent"
+            "value" : "Nouvelles sessions"
           }
         }
       }
@@ -1153,6 +1233,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore de lien"
+          }
+        }
+      }
+    },
+    "No valid address" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse non valide"
+          }
+        }
+      }
+    },
+    "Not allowed (one session only)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune (une seule session)"
           }
         }
       }
@@ -1238,16 +1338,6 @@
         }
       }
     },
-    "One session only" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une seule session"
-          }
-        }
-      }
-    },
     "Online" : {
       "localizations" : {
         "fr" : {
@@ -1298,6 +1388,16 @@
         }
       }
     },
+    "Open Settings…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages…"
+          }
+        }
+      }
+    },
     "Open at login" : {
       "localizations" : {
         "fr" : {
@@ -1313,7 +1413,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le lancement à l’ouverture de session n’a pas pu être modifiée."
+            "value" : "Le lancement à l’ouverture de session n’a pas pu être modifié."
           }
         }
       }
@@ -1468,6 +1568,17 @@
         }
       }
     },
+    "Ready" : {
+      "comment" : "State of a folder that waits for a message",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prêt"
+          }
+        }
+      }
+    },
     "Reconnecting…" : {
       "localizations" : {
         "fr" : {
@@ -1493,7 +1604,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remote Control tourne déjà dans ce dossier, hors de Claude Nod (processus %@). Arrêtez-le d’abord : sinon, vos sessions ne pourraient pas être reprises."
+            "value" : "Remote Control tourne déjà dans ce dossier, hors de Claude Nod (processus %@). Arrêtez-le d’abord : sinon, vos sessions ne pourraient pas être reprises."
           }
         }
       }
@@ -1523,7 +1634,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remote Control actif"
+            "value" : "Remote Control est actif"
           }
         }
       }
@@ -1613,7 +1724,17 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Relance imminente"
+            "value" : "Nouvel essai bientôt"
+          }
+        }
+      }
+    },
+    "Right now a folder uses about %@, more while Claude works." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ce moment, un dossier utilise environ %@, davantage quand Claude travaille."
           }
         }
       }
@@ -1623,17 +1744,27 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faire tourner %lld dossiers à la fois ?"
+            "value" : "Faire tourner %lld dossiers à la fois ?"
           }
         }
       }
     },
-    "Scan with your iPhone to open %@ in Claude." : {
+    "Scan with your phone to open %@ in Claude." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scannez avec votre iPhone pour ouvrir %@ dans Claude."
+            "value" : "Scannez avec votre téléphone pour ouvrir %@ dans Claude."
+          }
+        }
+      }
+    },
+    "Searching…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche…"
           }
         }
       }
@@ -1704,6 +1835,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sessions par projet"
+          }
+        }
+      }
+    },
+    "Sessions stop answering on your phone. Start the same folder again within about 4 hours to get them back." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sessions ne répondront plus sur votre téléphone. Redémarrez le même dossier dans les 4 heures environ pour les retrouver."
           }
         }
       }
@@ -1838,16 +1979,6 @@
         }
       }
     },
-    "Start a folder first." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Démarrez d’abord un dossier."
-          }
-        }
-      }
-    },
     "Start a folder. Its activity appears here, and stays on this Mac." : {
       "localizations" : {
         "fr" : {
@@ -1934,13 +2065,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Arrêter %lld session ?"
+                  "value" : "Arrêter %lld session ?"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Arrêter %lld sessions ?"
+                  "value" : "Arrêter %lld sessions ?"
                 }
               }
             }
@@ -1993,7 +2124,27 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’app Claude pour Mac propose déjà ce dossier à votre téléphone. Dans ses réglages, section Code, réglez Remote Control sur « Only continue existing sessions »."
+            "value" : "L’app Claude pour Mac propose déjà ce dossier à votre téléphone. Dans ses réglages, section Code, réglez Remote Control sur « Only continue existing sessions »."
+          }
+        }
+      }
+    },
+    "The claude command isn't where Settings says. Choose it again, or let Claude Nod find it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande claude n’est plus à l’emplacement indiqué dans les réglages. Choisissez-la de nouveau, ou laissez Claude Nod la trouver."
+          }
+        }
+      }
+    },
+    "The current task stops. A message from your phone brings the session back." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tâche en cours s’arrête. Un message depuis votre téléphone relance la session."
           }
         }
       }
@@ -2028,6 +2179,16 @@
         }
       }
     },
+    "The link appears once the folder is connected." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lien apparaît dès que le dossier est connecté."
+          }
+        }
+      }
+    },
     "The nod command couldn't be changed in ~/.local/bin." : {
       "localizations" : {
         "fr" : {
@@ -2038,22 +2199,12 @@
         }
       }
     },
-    "The same folder" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le même dossier"
-          }
-        }
-      }
-    },
     "The server couldn't start: %@" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le serveur n’a pas pu démarrer : %@"
+            "value" : "Le serveur n’a pas pu démarrer : %@"
           }
         }
       }
@@ -2063,7 +2214,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le serveur s’est arrêté plusieurs fois de suite. Dernier message : %@"
+            "value" : "Le serveur s’est arrêté plusieurs fois de suite. Dernier message : %@"
           }
         }
       }
@@ -2088,32 +2239,22 @@
         }
       }
     },
-    "Their own git worktree" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leur propre worktree git"
-          }
-        }
-      }
-    },
-    "They will stop answering on your phone. Start the same folder again within about 4 hours to get them back." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elles ne répondront plus sur votre téléphone. Relancez le même dossier dans les 4 heures environ pour les reprendre."
-          }
-        }
-      }
-    },
     "This Claude Code setup can't use Remote Control: %@" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette configuration de Claude Code ne permet pas Remote Control : %@"
+            "value" : "Cette configuration de Claude Code ne permet pas Remote Control : %@"
+          }
+        }
+      }
+    },
+    "This folder is too broad." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier est trop large."
           }
         }
       }
@@ -2134,6 +2275,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heure"
+          }
+        }
+      }
+    },
+    "Total for the servers, their sessions and everything the sessions started." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total des serveurs, de leurs sessions et de tout ce que les sessions ont lancé."
           }
         }
       }
@@ -2198,6 +2349,16 @@
         }
       }
     },
+    "Waiting for your answer in the terminal…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de votre réponse dans le terminal…"
+          }
+        }
+      }
+    },
     "Welcome to Claude Nod" : {
       "localizations" : {
         "fr" : {
@@ -2223,7 +2384,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Où sont vos projets ?"
+            "value" : "Où sont vos projets ?"
           }
         }
       }
@@ -2244,6 +2405,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenêtre"
+          }
+        }
+      }
+    },
+    "Work in the same folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans le même dossier"
           }
         }
       }
@@ -2308,6 +2479,16 @@
         }
       }
     },
+    "macOS turned this login item off. Turn Claude Nod back on in Login Items." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS a désactivé cet élément. Réactivez Claude Nod dans les éléments d’ouverture."
+          }
+        }
+      }
+    },
     "nod Command" : {
       "localizations" : {
         "fr" : {
@@ -2324,6 +2505,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nod n’ouvre que des dossiers situés à l’intérieur de ceux-ci. Il ne peut ni approuver un dossier, ni changer un mode de permission."
+          }
+        }
+      }
+    },
+    "waiting for a message" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en attente d’un message"
           }
         }
       }

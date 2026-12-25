@@ -35,7 +35,7 @@ struct WelcomeView: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 Label("Protect your Claude account", systemImage: "lock.shield").font(.headline)
-                Text("Anyone who can use it can act on this Mac. Turn on Require trusted devices in your account.")
+                Text("Anyone who can use it can act on this Mac. Turn on “Require trusted devices” in your account.")
                     .foregroundStyle(.secondary)
                 Link("Open Claude Account Settings", destination: Links.trustedDevices)
             }
@@ -59,8 +59,7 @@ struct WelcomeView: View {
         guard let folder else { return }
         let added = model.manager.addFolder(path: folder.path)
         model.manager.updateConfig { $0.hasFinishedSetup = true }
-        model.windows.close(.welcome)
+        model.windows.close(.welcome) { [model] in model.showPanel() }
         Task { await model.manager.start(added.id) }
-        model.showPanel()
     }
 }
